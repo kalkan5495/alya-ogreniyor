@@ -180,6 +180,16 @@ svg{display:block}
 .pp{background:#fff;border-radius:28px;width:min(100%,700px);padding:18px 18px 40px;font:500 16px/1.45 system-ui,sans-serif;user-select:text;box-shadow:0 8px 0 var(--sh);margin-bottom:20px}
 .pp h2{font:800 26px/1.1 'Baloo 2';margin:0 0 6px}
 .pp h3{font:800 20px/1.1 'Baloo 2';margin:22px 0 8px}
+.kbtn{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;width:100%;text-align:left;background:linear-gradient(135deg,#ffe0ef,#e9e0ff);margin:6px 0 4px;padding:12px 16px}
+.kbtn svg{grid-row:1/3;width:40px;height:40px}.kbtn span{font:800 20px/1.1 'Baloo 2'}.kbtn small{font-weight:500;color:#625d86;font-size:13px}
+.ksum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.ksum div{background:#f6f2ff;border-radius:14px;padding:10px 6px;text-align:center;font-size:13px;color:#625d86}.ksum b{display:block;font:800 26px/1.1 'Baloo 2';color:#3b2f2f}
+.kr{display:grid;grid-template-columns:42px 1fr auto auto 12px;align-items:center;gap:8px;padding:6px 8px;background:#faf8ff;border-radius:12px;margin:5px 0}
+.kp{width:42px;height:42px;display:flex;align-items:center;justify-content:center}.kp svg{width:100%;height:100%}.kl{font:800 24px/1 'Baloo 2'}
+.kn{display:flex;flex-direction:column;min-width:0}.kn b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kn small{font-size:12px;color:#7a759c}
+.kv{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}.kv.ok{color:#2b9348}.kv.bad{color:#d6336c}
+.d.r{background:#ff4f6e}
+details.kd{background:#f6f2ff;border-radius:16px;padding:8px 10px;margin:8px 0}details.kd summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 2px;font-size:15px}details.kd summary span{font-size:13px;color:#625d86}
+.kun{display:flex;flex-wrap:wrap;gap:6px}.kun span{background:#fff;border-radius:10px;padding:4px 8px;font-size:20px}.kun span.lk{opacity:.45}
 .pp .sm{color:#625d86;font-size:14px;margin:4px 0 10px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px;margin-bottom:12px}
 .chip{height:66px;border-radius:16px;background:#f1eefb;box-shadow:0 3px 0 #d6d0ee;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;line-height:1}
@@ -359,6 +369,12 @@ body.insea{background:#1e66c0}body.insea::after{display:none}
 .dw.fly{bottom:auto;top:12vh;animation:dwalk 9s linear forwards}.dw.fly svg{animation:dflap .4s ease-in-out infinite alternate}
 .dw.roar svg{animation:droar .5s 3}
 @keyframes dwalk{to{left:110vw}}
+.dw .la,.dw .lb{transform-box:fill-box;transform-origin:50% 8%;animation:dleg .52s ease-in-out infinite alternate}.dw .lb{animation-delay:-.52s}
+.dw .dtl{transform-box:fill-box;transform-origin:100% 40%;animation:dtail .8s ease-in-out infinite alternate}
+.dw .dwg{transform-box:fill-box;transform-origin:50% 100%;animation:dwing .4s ease-in-out infinite alternate}
+@keyframes dleg{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}@keyframes dtail{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}@keyframes dwing{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.dw.fly svg{animation:dbob .4s ease-in-out infinite alternate}
+
 @keyframes dbob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
 @keyframes dhop{to{transform:translateY(-26px)}}
 @keyframes dflap{to{transform:translateY(-10px) scaleY(.92)}}
@@ -653,13 +669,13 @@ const pen=(x,y1,y2,c)=>`<rect x="${x}" y="${y1}" width="14" height="${y2-y1}" rx
 const glass=(x,full)=>`<path d="M${x} 24 L${x+30} 24 L${x+26} 84 L${x+4} 84Z" fill="#eef8ff"/>${full?`<path d="M${x+2} 34 L${x+28} 34 L${x+26} 82 L${x+4} 82Z" fill="#4cb8f5" stroke="none"/>`:''}`;
 Object.assign(P,{
 pembis:SHARKA('p').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace('<g stroke','<g transform="translate(0 14) scale(.34 .34) scale(1)" stroke').replace('scale(.34 .34) scale(1)','scale(.33)'),
-trex:`<path d="M26 64 Q8 70 4 84 Q20 80 34 74Z" fill="#5cb85c"/><path d="M40 78 L36 94 L46 94 L48 80 M58 78 L58 94 L68 94 L66 78" fill="#4caf50"/><path d="M24 60 Q28 40 46 38 L54 22 Q56 10 70 10 L86 12 Q96 14 96 26 L96 32 Q94 40 84 40 L66 42 Q72 56 66 70 Q56 84 40 80 Q26 76 24 60Z" fill="#5cb85c"/><path d="M66 36 L92 36" fill="none" stroke-width="2"/><path d="M70 36 l3 4 l3 -4 l3 4 l3 -4 l3 4 l3 -4" fill="#fff" stroke-width="1.5"/><path d="M60 50 L70 56 M58 56 L66 62" fill="none" stroke-width="3.5"/>${E(76,22)}<path d="M44 46 Q50 60 44 72" fill="none" stroke="#3f8f3f" stroke-width="2"/>`,
-brakiyo:`<path d="M28 74 L26 92 L36 92 L38 76 M62 74 L62 92 L72 92 L70 74" fill="#4c9be0"/><path d="M18 70 Q4 72 2 84 Q16 82 24 76Z" fill="#5aa9e6"/><path d="M18 66 Q18 46 46 46 Q72 46 76 62 Q76 78 48 78 Q20 78 18 66Z" fill="#5aa9e6"/><path d="M66 52 Q70 30 72 18 Q74 8 84 8 Q96 8 96 16 Q96 22 88 22 L80 22 Q78 38 76 58Z" fill="#5aa9e6"/>${E(86,14)}<path d="M90 18 Q93 20 96 18" fill="none"/><circle cx="34" cy="58" r="3" fill="#cfe6ff" stroke="none"/><circle cx="48" cy="54" r="4" fill="#cfe6ff" stroke="none"/><circle cx="58" cy="62" r="3" fill="#cfe6ff" stroke="none"/>`,
-triseratops:`<path d="M30 70 L28 90 L38 90 L40 72 M58 72 L58 90 L68 90 L66 70" fill="#e8742a"/><path d="M10 62 Q2 64 2 74 Q12 72 18 68Z" fill="#ff8c42"/><path d="M14 62 Q14 42 40 42 Q62 42 66 58 Q64 76 40 76 Q16 76 14 62Z" fill="#ff8c42"/><path d="M60 52 Q58 22 80 22 Q98 24 96 44 Q90 36 82 34Z" fill="#ffc28a"/><path d="M62 52 Q66 36 82 38 Q96 42 96 56 Q94 68 80 68 Q66 68 62 52Z" fill="#ff8c42"/><path d="M78 40 L74 24 L82 38Z M88 42 L90 26 L92 44Z M94 56 L104 54 L96 60Z" fill="#fff6e6"/>${E(82,50)}<path d="M84 60 Q90 62 94 58" fill="none"/>`,
-stego:`<path d="M30 70 L28 90 L38 90 L40 72 M60 72 L60 90 L70 90 L68 70" fill="#4caf50"/>${[[28,44],[40,36],[52,34],[64,38],[74,46]].map(([x,y])=>`<path d="M${x-7} ${y+10} L${x} ${y-8} L${x+7} ${y+10}Z" fill="#9b5de5"/>`).join('')}<path d="M8 64 L2 56 M10 60 L6 50" stroke-width="3"/><path d="M8 62 Q14 46 40 44 Q70 42 82 58 L94 56 Q98 64 90 68 L80 68 Q60 78 36 76 Q14 74 8 62Z" fill="#5cb85c"/>${E(88,60)}`,
-pterodaktil:`<path d="M50 50 L4 28 Q14 48 22 52 Q12 56 8 66 Q30 58 50 60Z" fill="#b57bff"/><path d="M50 50 L96 28 Q86 48 78 52 Q88 56 92 66 Q70 58 50 60Z" fill="#b57bff"/><ellipse cx="50" cy="56" rx="10" ry="16" fill="#9b5de5"/><path d="M48 42 Q40 28 52 26 Q66 26 74 34 L56 40Z" fill="#9b5de5"/><path d="M48 30 L36 20 L50 28Z" fill="#7b3fc4"/>${E(54,32)}`,
-ankilo:`<path d="M28 70 L26 86 L36 86 L38 72 M60 72 L60 86 L70 86 L68 70" fill="#a0673f"/><path d="M84 60 L96 56 M94 52 Q102 56 96 62 Q90 64 92 56Z" fill="#8b5a3c"/><path d="M14 64 Q14 40 46 40 Q78 40 84 60 Q76 76 46 76 Q16 76 14 64Z" fill="#c98f4e"/>${[[28,50],[40,46],[52,46],[64,50],[36,60],[50,58],[64,62]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#8b5a3c"/>`).join('')}<path d="M14 64 Q4 60 6 52 Q14 50 18 56Z" fill="#c98f4e"/>${E(10,56)}`,
-yavrudino:`<path d="M24 64 L30 56 L36 62 L44 54 L50 62 L58 54 L64 62 L70 56 L76 64 Q80 92 50 92 Q20 92 24 64Z" fill="#fff6e6"/><path d="M34 62 Q30 34 50 30 Q70 30 68 50 Q68 62 60 64Z" fill="#7ed957"/><path d="M48 30 L52 22 L56 30Z M58 34 L64 28 L64 36Z" fill="#ffb627"/>${E(52,44)}${E(62,44)}${Sm(58,52,4)}<circle cx="40" cy="78" r="3" fill="#7cc6ff" stroke="none"/><circle cx="58" cy="82" r="4" fill="#7cc6ff" stroke="none"/>`,
+trex:`<g><path class="lb" d="M50 70 Q58 70 58 78 L56 88 L62 92 L46 92 L48 84 Q44 76 50 70Z" fill="#3f9a48"/></g><g class="dtl"><path d="M36 52 Q18 54 2 72 Q20 72 38 70Z" fill="#5cb85c"/></g><path d="M30 62 Q28 40 48 35 Q60 32 64 44 Q70 58 64 72 Q56 84 42 82 Q30 78 30 62Z" fill="#5cb85c"/><path d="M47 42 Q60 48 60 64 Q56 78 45 78 Q40 62 47 42Z" fill="#d8f2b0" stroke="none"/><path d="M52 44 Q50 22 62 14 Q74 6 88 9 Q98 11 97 24 L97 29 Q96 36 88 37 L72 38 Q68 46 62 50Z" fill="#5cb85c"/><path d="M72 38 L90 37 Q95 37 94 42 Q92 47 84 47 L70 46Z" fill="#d8f2b0"/><path d="M75 38 l2.5 3.5 l2.5 -3.5 l2.5 3.5 l2.5 -3.5 l2.5 3.5 l2.5 -3.5" fill="#fff" stroke-width="1.3"/><path d="M63 53 Q70 53 72 58" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M63 53 Q70 53 72 58" fill="none" stroke="#5cb85c" stroke-width="2.2" stroke-linecap="round"/><circle cx="78" cy="21" r="6.2" fill="#fff"/><circle cx="79.5" cy="21.5" r="3.4" fill="${K}"/><circle cx="80.8" cy="20.2" r="1.2" fill="#fff" stroke="none"/><circle cx="93" cy="17" r="1.2" fill="${K}" stroke="none"/>${Ck(86,30)}<circle cx="40" cy="48" r="2.6" fill="#3f9a48" stroke="none"/><circle cx="35" cy="56" r="2" fill="#3f9a48" stroke="none"/><circle cx="62" cy="22" r="2.2" fill="#3f9a48" stroke="none"/><g><path class="la" d="M38 64 Q50 60 54 70 L52 86 L60 92 L40 92 L44 84 Q36 76 38 64Z" fill="#5cb85c"/></g>`,
+brakiyo:`<g><path class="la" d="M30 72 L30 90 L38 90 L38 72Z" fill="#3d86c4"/><path class="lb" d="M60 72 L60 90 L68 90 L68 72Z" fill="#3d86c4"/></g><g class="dtl"><path d="M22 62 Q8 62 2 80 Q14 76 24 72Z" fill="#5aa9e6"/></g><path d="M18 66 Q18 46 44 45 Q66 44 74 56 Q78 70 60 76 Q40 80 24 76 Q18 72 18 66Z" fill="#5aa9e6"/><path d="M30 72 Q46 78 66 72 Q60 78 46 78 Q34 78 30 72Z" fill="#cfe6ff" stroke="none"/><path d="M62 52 Q68 34 72 20 Q75 9 85 8 Q97 8 97 16 Q97 23 89 23 L81 23 Q78 36 75 58Z" fill="#5aa9e6"/><path d="M76 24 Q74 36 70 50" fill="none" stroke="#cfe6ff" stroke-width="3" stroke-linecap="round"/><circle cx="86" cy="14" r="4.6" fill="#fff"/><circle cx="87.2" cy="14.4" r="2.6" fill="${K}"/><circle cx="88.2" cy="13.4" r="1" fill="#fff" stroke="none"/><path d="M90 19 Q93 21 96 18.5" fill="none" stroke-width="1.6"/>${Ck(90,21)}<circle cx="34" cy="56" r="3" fill="#3d86c4" stroke="none"/><circle cx="46" cy="52" r="4" fill="#3d86c4" stroke="none"/><circle cx="58" cy="57" r="3" fill="#3d86c4" stroke="none"/><g><path class="lb" d="M24 70 L24 91 L34 91 L34 72Z" fill="#5aa9e6"/><path class="la" d="M54 72 L54 91 L64 91 L64 72Z" fill="#5aa9e6"/></g>`,
+triseratops:`<g><path class="la" d="M30 72 L30 88 L38 88 L38 72Z" fill="#d9672a"/><path class="lb" d="M56 72 L56 88 L64 88 L64 72Z" fill="#d9672a"/></g><g class="dtl"><path d="M16 60 Q4 60 2 72 Q12 70 20 68Z" fill="#ff8c42"/></g><path d="M14 62 Q14 42 40 42 Q60 42 66 56 Q66 74 42 76 Q16 76 14 62Z" fill="#ff8c42"/><path d="M24 70 Q42 76 60 68 Q56 76 42 77 Q28 77 24 70Z" fill="#ffd9b8" stroke="none"/><path d="M58 54 Q54 26 74 20 Q94 16 98 34 Q98 44 92 46 Q84 34 72 36 Q62 40 62 54Z" fill="#ffc28a"/>${[[66,26],[76,21],[87,22],[94,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#ff8c42" stroke="none"/>`).join('')}<path d="M60 52 Q62 38 76 38 Q92 38 96 52 L99 56 Q96 66 84 68 Q66 68 60 52Z" fill="#ff8c42"/><path d="M72 40 L66 24 L77 37Z M84 39 L88 22 L90 41Z" fill="#fff6e6"/><path d="M96 51 L102 46 L98 55Z" fill="#fff6e6"/><circle cx="80" cy="49" r="4.6" fill="#fff"/><circle cx="81.2" cy="49.4" r="2.6" fill="${K}"/><circle cx="82.2" cy="48.3" r="1" fill="#fff" stroke="none"/><path d="M84 60 Q90 62 94 58" fill="none" stroke-width="1.6"/>${Ck(76,58)}<g><path class="lb" d="M22 70 L22 89 L32 89 L32 72Z" fill="#ff8c42"/><path class="la" d="M48 72 L48 89 L58 89 L58 72Z" fill="#ff8c42"/></g>`,
+stego:`<g><path class="la" d="M34 70 L34 88 L42 88 L42 70Z" fill="#3f9a48"/><path class="lb" d="M62 70 L62 88 L70 88 L70 70Z" fill="#3f9a48"/></g>${[[24,50,8],[34,40,10],[47,35,11],[60,37,10],[71,45,8]].map(([x,y,r])=>`<path d="M${x-r*.8} ${y+r} Q${x-r*.9} ${y-r*.2} ${x} ${y-r*1.1} Q${x+r*.9} ${y-r*.2} ${x+r*.8} ${y+r}Z" fill="#9b5de5"/>`).join('')}<g class="dtl"><path d="M18 62 Q8 58 2 50 Q4 64 18 70Z" fill="#5cb85c"/><path d="M5 54 L-1 47 L8 52Z M9 59 L4 51 L12 57Z" fill="#fff6e6"/></g><path d="M14 64 Q16 46 44 44 Q70 42 80 58 L88 58 Q96 58 97 64 Q97 70 90 70 L78 70 Q60 78 38 76 Q16 74 14 64Z" fill="#5cb85c"/><path d="M28 70 Q48 77 68 70 Q60 76 46 77 Q32 76 28 70Z" fill="#d8f2b0" stroke="none"/><circle cx="88" cy="62" r="3.8" fill="#fff"/><circle cx="89" cy="62.4" r="2.2" fill="${K}"/><circle cx="89.8" cy="61.6" r=".9" fill="#fff" stroke="none"/><path d="M90 67 Q93 68.5 96 66.5" fill="none" stroke-width="1.5"/><circle cx="40" cy="56" r="2.4" fill="#3f9a48" stroke="none"/><circle cx="54" cy="54" r="2.4" fill="#3f9a48" stroke="none"/><circle cx="66" cy="58" r="2" fill="#3f9a48" stroke="none"/><g><path class="lb" d="M26 70 L26 89 L36 89 L36 72Z" fill="#5cb85c"/><path class="la" d="M54 72 L54 89 L64 89 L64 72Z" fill="#5cb85c"/></g>`,
+pterodaktil:`<g class="dwg"><path d="M46 48 Q30 30 4 26 Q12 40 14 52 Q26 50 34 56 Q42 54 48 58Z" fill="#b57bff"/><path d="M46 48 Q30 30 4 26" fill="none" stroke-width="3"/><path d="M14 52 Q20 44 30 42 M34 56 Q36 48 40 46" fill="none" stroke="#9b5de5" stroke-width="1.6"/></g><g class="dwg"><path d="M54 48 Q70 30 96 26 Q88 40 86 52 Q74 50 66 56 Q58 54 52 58Z" fill="#b57bff"/><path d="M54 48 Q70 30 96 26" fill="none" stroke-width="3"/><path d="M86 52 Q80 44 70 42 M66 56 Q64 48 60 46" fill="none" stroke="#9b5de5" stroke-width="1.6"/></g><path d="M44 72 l-3 7 M56 72 l3 7" fill="none" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="50" cy="58" rx="9.5" ry="15" fill="#9b5de5"/><ellipse cx="50" cy="62" rx="5.5" ry="9" fill="#e3ccff" stroke="none"/><path d="M42 40 Q42 28 52 27 Q60 27 64 32 L80 36 Q72 40 60 41 Q52 46 42 40Z" fill="#9b5de5"/><path d="M45 31 L30 20 Q40 22 50 28Z" fill="#ff8fc8"/><path d="M64 36 L79 36" fill="none" stroke-width="1.4"/><circle cx="54" cy="33" r="3.8" fill="#fff"/><circle cx="55" cy="33.4" r="2.2" fill="${K}"/><circle cx="55.8" cy="32.6" r=".9" fill="#fff" stroke="none"/>${Ck(52,38)}`,
+ankilo:`<g><path class="la" d="M32 70 L32 85 L40 85 L40 70Z" fill="#8b5a3c"/><path class="lb" d="M60 70 L60 85 L68 85 L68 70Z" fill="#8b5a3c"/></g><g class="dtl"><path d="M18 63 Q11 63 9 57" fill="none" stroke-width="9.5" stroke-linecap="round"/><path d="M18 63 Q11 63 9 57" fill="none" stroke="#c98f4e" stroke-width="5" stroke-linecap="round"/><path d="M1 56 Q1 49 7.5 49 Q14 49 14 56 Q14 62.5 7.5 62.5 Q1 62.5 1 56Z" fill="#8b5a3c"/></g><path d="M14 64 Q14 40 46 40 Q76 40 84 58 Q82 72 60 74 L34 74 Q14 74 14 64Z" fill="#c98f4e"/>${[[26,52],[38,46],[52,45],[65,48],[75,55],[32,62],[46,58],[60,60],[72,64]].map(([x,y])=>`<path d="M${x-5} ${y+3} L${x} ${y-5} L${x+5} ${y+3}Z" fill="#e8c38f" stroke-width="1.6"/>`).join('')}<path d="M80 60 Q88 54 94 58 Q99 62 96 68 Q90 72 82 70Z" fill="#c98f4e"/><circle cx="89" cy="61" r="3.6" fill="#fff"/><circle cx="90" cy="61.4" r="2.1" fill="${K}"/><circle cx="90.8" cy="60.6" r=".9" fill="#fff" stroke="none"/><path d="M90 66 Q93 67.5 96 65.5" fill="none" stroke-width="1.4"/><g><path class="lb" d="M24 70 L24 87 L34 87 L34 72Z" fill="#c98f4e"/><path class="la" d="M52 72 L52 87 L62 87 L62 72Z" fill="#c98f4e"/></g>`,
+yavrudino:`<path d="M34 64 Q28 36 50 30 Q72 28 70 52 Q70 64 62 66Z" fill="#7ed957"/><path d="M42 34 L44 26 L49 32Z M52 30 L57 23 L59 31Z M62 34 L68 29 L67 37Z" fill="#ffb627"/><path d="M44 54 Q54 58 64 54 Q60 64 52 64 Q46 62 44 54Z" fill="#d8f2b0" stroke="none"/><circle cx="48" cy="44" r="4.8" fill="#fff"/><circle cx="49" cy="44.5" r="2.7" fill="${K}"/><circle cx="50" cy="43.5" r="1" fill="#fff" stroke="none"/><circle cx="62" cy="44" r="4.8" fill="#fff"/><circle cx="63" cy="44.5" r="2.7" fill="${K}"/><circle cx="64" cy="43.5" r="1" fill="#fff" stroke="none"/>${Sm(56,52,4)}${Ck(44,51)}${Ck(67,51)}<path d="M24 64 L31 56 L37 63 L44 55 L50 63 L57 55 L63 63 L70 56 L77 64 Q80 92 50 92 Q20 92 24 64Z" fill="#fff6e6"/><circle cx="38" cy="78" r="3" fill="#7cc6ff" stroke="none"/><circle cx="58" cy="82" r="4" fill="#7cc6ff" stroke="none"/><circle cx="66" cy="72" r="2.4" fill="#7cc6ff" stroke="none"/><path d="M30 68 Q34 66 36 70" fill="none" stroke="#7ed957" stroke-width="5" stroke-linecap="round"/><path d="M70 68 Q66 66 64 70" fill="none" stroke="#7ed957" stroke-width="5" stroke-linecap="round"/>`,
 dinoyumurta:`<path d="M50 10 Q78 12 80 54 Q80 90 50 90 Q20 90 20 54 Q22 12 50 10Z" fill="#fff6e6"/>${[[38,32],[60,28],[66,52],[40,62],[54,74],[32,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#7ed957" stroke="none"/>`).join('')}<path d="M36 50 L42 44 L48 52 L54 44" fill="none" stroke-width="2"/>`,
 ...Object.fromEntries(Object.entries(FE).map(([k,e])=>[k,fc(e)])),
 buyuk:two(ZB,ZS,1),kucuk:two(ZB,ZS,0),
@@ -675,16 +691,17 @@ yumruk:`<path d="M24 54 Q22 30 40 28 L66 28 Q80 30 80 46 L80 66 Q78 86 56 88 L42
 kupa:`<path d="M24 86 L30 24 Q50 14 70 24 L76 86Z" fill="#ff5d73"/><path d="M28 50 L72 50 M27 64 L73 64" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="86" rx="28" ry="6" fill="#c93a50"/>`,
 aile:`<circle cx="34" cy="40" r="14" fill="#ffd9b8"/><circle cx="66" cy="40" r="14" fill="#ffd9b8"/><circle cx="50" cy="64" r="11" fill="#ffd9b8"/><path d="M14 92 Q14 58 34 58 Q54 58 54 92Z" fill="#1a95dd"/><path d="M46 92 Q46 58 66 58 Q86 58 86 92Z" fill="#ff7eb6"/><path d="M36 96 Q36 76 50 76 Q64 76 64 96Z" fill="#ffd23f"/>${E(30,40)}${E(38,40)}${E(62,40)}${E(70,40)}<path d="M20 34 Q22 22 34 24 Q46 22 48 34 Q40 28 34 30 Q26 28 20 34Z M52 34 Q52 20 66 22 Q80 22 80 36 Q74 28 66 28 Q58 28 52 34Z" fill="#8b5a3c"/>`
 });
-const HANDF=(n,mir)=>{const SK='#ffd2ad',SH='#f2b48a';
-const F=[[39,8,16],[51,8,9],[62.5,7.5,14],[73,7,24]];
-const up=i=>i<Math.min(4,n);
-let s='';
-F.forEach(([x,w,top],i)=>{if(up(i))s+=`<rect x="${x-w/2}" y="${top}" width="${w}" height="${60-top}" rx="${w/2}" fill="${SK}"/><path d="M${x-w/2+2} ${top+9} Q${x} ${top+6} ${x+w/2-2} ${top+9}" fill="none" stroke="${SH}" stroke-width="1.6"/>`;else s+=`<rect x="${x-w/2}" y="44" width="${w}" height="18" rx="${w/2}" fill="${SK}"/>`});
-if(n>=5)s+=`<path d="M34 76 L16 50" stroke="${K}" stroke-width="13.5" stroke-linecap="round"/><path d="M34 76 L16 50" stroke="${SK}" stroke-width="9" stroke-linecap="round"/>`;
-s+=`<path d="M30 52 Q30 46 36 46 L76 46 Q81 46 81 52 L81 74 Q81 92 66 96 L44 96 Q30 94 29 78Z" fill="${SK}"/>`;
-F.forEach(([x,w],i)=>{if(!up(i))s+=`<path d="M${x-w/2+1} 55 Q${x} 49 ${x+w/2-1} 55" fill="none" stroke="${SH}" stroke-width="2"/>`});
-s+=`<path d="M42 70 Q54 64 68 70" fill="none" stroke="${SH}" stroke-width="1.8"/>`;
-if(n<5)s+=`<path d="M30 74 Q40 62 56 62 Q62 63 60 68 Q50 70 40 80Z" fill="${SK}"/>`;
+const HANDF=(n,mir)=>{const SK='#ffd5b3',SH='#eeae84',NL='#ffece2';
+const cap=(x,y,w,len,ang,tip)=>{const w2=w*.86,r=w2/2;const nail=`<rect x="${-w2*.32}" y="${-len+r*.55}" width="${w2*.64}" height="${Math.min(len*.24,w2*.95)}" rx="${w2*.3}" fill="${NL}" stroke="${SH}" stroke-width="1.1"/>`;const cr=[.4,.66].map(f=>`<path d="M${-w*.28} ${-len*f} Q0 ${-len*f+1.6} ${w*.28} ${-len*f}" fill="none" stroke="${SH}" stroke-width="1.3" stroke-linecap="round"/>`).join('');return `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M${-w/2} 0 L${-w2/2} ${-len+r} A${r} ${r} 0 0 1 ${w2/2} ${-len+r} L${w/2} 0Z" fill="${SK}"/><path d="M${w2/2-2.2} ${-len+r} L${w/2-2.4} -2" stroke="${SH}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>${cr}</g>`};
+const F=[[38.5,56,10.6,35,-9],[49.6,55,11.2,39,-2],[60.6,56,10.6,35.5,5],[70.4,59,9.2,27,13]];
+const up=i=>i<Math.min(4,n);let s='';
+F.forEach(([x,y,w,len,a],i)=>{if(up(i))s+=cap(x,y,w,len,a,1)});
+if(n>=5)s+=`<g transform="translate(35.5 76) rotate(-38)">${cap(0,0,13.5,31,0,1).replace(/^<g transform="translate\(0 0\) rotate\(0\)">/,'<g>')}</g>`;
+s+=`<path d="M31.5 55 Q32 47 40 47.5 L68 48.5 Q76 49.5 76 57 L75.5 73 Q74 86 66 92 L64 99 L40 99 L38.5 92 Q30 85 30.5 72Z" fill="${SK}"/>`;
+s+=`<path d="M72.5 58 Q73 76 64 89" fill="none" stroke="${SH}" stroke-width="3.2" stroke-linecap="round" opacity=".5"/><path d="M40 92 Q52 95 64 92" fill="none" stroke="${SH}" stroke-width="1.4" stroke-linecap="round"/>`;
+F.forEach(([x,y,w,len,a],i)=>{if(!up(i)){const ww=w*1.02;s+=`<g transform="translate(${x} 0) rotate(${a*.4} 0 60)"><rect x="${-ww/2}" y="41.5" width="${ww}" height="20" rx="${ww/2}" fill="${SK}"/><path d="M${-ww*.3} 51 Q0 53 ${ww*.3} 51" fill="none" stroke="${SH}" stroke-width="1.3" stroke-linecap="round"/><path d="M${-ww*.3} 58 Q0 55.5 ${ww*.3} 58" fill="none" stroke="${SH}" stroke-width="1.2" stroke-linecap="round"/></g>`}});
+s+=`<path d="M45 64 Q54 61 66 63.5" fill="none" stroke="${SH}" stroke-width="1.5" stroke-linecap="round"/><path d="M40 70 Q43 80 47 86" fill="none" stroke="${SH}" stroke-width="1.5" stroke-linecap="round"/>`;
+if(n<5)s+=`<g transform="translate(39 85.5) rotate(${n>=3?55:59})"><path d="M-7.6 3.6 L-7.2 -27 A7.2 7.2 0 0 1 7.2 -27 L8.4 3Z" fill="${SK}" stroke="none"/><path d="M-7.6 3.6 L-7.2 -27 A7.2 7.2 0 0 1 7.2 -27 L7.8 -9" fill="none"/><path d="M-4.6 -16 Q0 -14 4.6 -16" fill="none" stroke="${SH}" stroke-width="1.3" stroke-linecap="round"/><path d="M4.4 -28 L4.8 -13" stroke="${SH}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></g>`;
 return `<g ${mir?'transform="translate(100 0) scale(-1 1)"':''}>${s}</g>`};
 const HAND=n=>{if(n<=5)return `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="${K}" stroke-width="2.4" stroke-linejoin="round">${HANDF(n,0)}</g></svg>`;return `<svg viewBox="0 0 200 100" aria-hidden="true"><g stroke="${K}" stroke-width="2.4" stroke-linejoin="round">${HANDF(5,1)}<g transform="translate(100 0)">${HANDF(n-5,0)}</g></g></svg>`};
 Object.assign(I,{
@@ -704,7 +721,7 @@ broom:`<svg viewBox="0 0 24 24"><path d="M14 2 L10 12" stroke="#8b5a3c" stroke-w
 pic:`<svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#4cb8f5" stroke="#157cb4" stroke-width="1.4"/><path d="M3 17 L9 11 L13 15 L16 12 L21 17" fill="#3fb950" stroke="#2b8a3a" stroke-width="1.2" stroke-linejoin="round"/><circle cx="17" cy="8.5" r="2" fill="#ffd23f"/></svg>`,
 gift:`<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#ff4d8b"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ff7eb6"/><rect x="10.5" y="6" width="3" height="15" fill="#ffd23f"/><path d="M12 6 Q7 0 5.5 4 Q5 6 12 6 Q19 6 18.5 4 Q17 0 12 6Z" fill="#ffd23f"/></svg>`
 });
-const PINK={kedi:[['#ffb45e','#ff9ccf'],['#ffa94d','#ff86c2']],tavsan:[['#f4f1f7','#ffd1e8']],fil:[['#b3bfd2','#ffb3d9'],['#9aa5b8','#ff94c9']],oyuncakayi:[['#c98f4e','#ff9ccf'],['#f3d6b0','#ffe0ef']],fare:[['#c9cfda','#ffc2e0'],['#b8bfcc','#ffadd6']],ayi:[['#9a6440','#ff8cc6'],['#8b5a3c','#f06aae'],['#e6c39a','#ffd1e8']],kopek:[['#e9b872','#ffb3d9'],['#8b5a3c','#f06aae'],['#c98f4e','#ff94c9']],at:[['#b5763f','#ff9ccf'],['#5a3a22','#c13b8a']],kus:[['#4cb8f5','#ff8fc8'],['#157cb4','#e0368a']],balina:[['#3d7fd9','#ff8fc8']],penguen:[['#2d3142','#e0368a']],trex:[['#5cb85c','#ff8fc8'],['#4caf50','#f06aae']],brakiyo:[['#5aa9e6','#ff9ccf'],['#4c9be0','#f06aae']],triseratops:[['#ff8c42','#ff8fc8'],['#e8742a','#e0368a']],stego:[['#5cb85c','#ff8fc8'],['#4caf50','#f06aae']],yavrudino:[['#7ed957','#ff8fc8']],kaplumbaga:[['#3fa34d','#ff6fb5'],['#9bd28f','#ffc2e0']]};
+const PINK={kedi:[['#ffb45e','#ff9ccf'],['#ffa94d','#ff86c2']],tavsan:[['#f4f1f7','#ffd1e8']],fil:[['#b3bfd2','#ffb3d9'],['#9aa5b8','#ff94c9']],oyuncakayi:[['#c98f4e','#ff9ccf'],['#f3d6b0','#ffe0ef']],fare:[['#c9cfda','#ffc2e0'],['#b8bfcc','#ffadd6']],ayi:[['#9a6440','#ff8cc6'],['#8b5a3c','#f06aae'],['#e6c39a','#ffd1e8']],kopek:[['#e9b872','#ffb3d9'],['#8b5a3c','#f06aae'],['#c98f4e','#ff94c9']],at:[['#b5763f','#ff9ccf'],['#5a3a22','#c13b8a']],kus:[['#4cb8f5','#ff8fc8'],['#157cb4','#e0368a']],balina:[['#3d7fd9','#ff8fc8']],penguen:[['#2d3142','#e0368a']],trex:[['#5cb85c','#ff8fc8'],['#3f9a48','#e0368a'],['#d8f2b0','#ffe0ef']],brakiyo:[['#5aa9e6','#ff9ccf'],['#3d86c4','#e0368a'],['#cfe6ff','#ffe0ef']],triseratops:[['#ff8c42','#ff8fc8'],['#d9672a','#e0368a'],['#ffc28a','#ffc2e0'],['#ffd9b8','#ffe0ef']],stego:[['#5cb85c','#ff8fc8'],['#3f9a48','#e0368a'],['#d8f2b0','#ffe0ef']],yavrudino:[['#7ed957','#ff8fc8'],['#d8f2b0','#ffe0ef']],kaplumbaga:[['#3fa34d','#ff6fb5'],['#9bd28f','#ffc2e0']]};
 const pinkOf=k=>{let s=P[k]||'';for(const [a,b] of (PINK[k]||[]))s=s.split(a).join(b);return s};
 const FAM=[['anne','mom'],['baba','dad'],['babaanne','grandma'],['anneanne','grandma'],['dede','grandpa'],['teyze','aunt'],['hala','aunt'],['amca','uncle'],['dayı','uncle'],['kardeş','sibling']];
 const FKEY=t=>t.replace('ı','i').replace('ş','s');
@@ -803,9 +820,20 @@ const lt=c=>S.cs==='up'?`<span class="L">${up(c)}</span>`:S.cs==='low'?`<span cl
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const choose=(t,pool,n,eq=(a,b)=>a===b)=>{const o=shuffle(pool.filter(x=>!eq(x,t))).slice(0,Math.max(1,n-1));const arr=shuffle([t,...o]);return [arr,arr.findIndex(x=>eq(x,t))]};
 const praise=()=>rnd(PR);
-const stat=(c,ok)=>{const s=S.stats[c]||(S.stats[c]={ok:0,bad:0});ok?s.ok++:s.bad++;save()};
-const status=c=>{const s=S.stats[c];if(!s||s.ok+s.bad<3)return 'n';return s.ok/(s.ok+s.bad)>=.8&&s.ok>=4?'g':'a'};
-const pickT=(u,last)=>{const c=u.length>1?u.filter(x=>x!==last):u;const w=c.map(x=>{const s=S.stats[x]||{ok:0,bad:0};return 1+s.bad*1.5/(s.ok+1)});let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<c.length;i++){r-=w[i];if(r<=0)return c[i]}return c[c.length-1]};
+const SLOW=5000;
+const stat=(c,ok,ms)=>{if(!c)return;const s=S.stats[c]||(S.stats[c]={ok:0,bad:0});if(ok){s.ok++;if(ms>0){s.t=(s.t||0)+ms;s.n=(s.n||0)+1}if(ms>SLOW){s.sl=(s.sl||0)+1;s.k=0}else s.k=(s.k||0)+1}else{s.bad++;s.k=0}s.l=Date.now();save()};
+const seen=c=>{const s=S.stats[c];return !!s&&s.ok+s.bad>0};
+const weakOf=c=>{const s=S.stats[c];if(!s)return 0;const n=s.ok+s.bad;return n?Math.min(1,(s.bad+(s.sl||0)*.6)/n):0};
+const known=c=>{const s=S.stats[c];return !!s&&((s.k||0)>=3||(s.k===undefined&&s.ok>=4&&s.bad/(s.ok+s.bad)<.2))};
+const status=c=>{const s=S.stats[c];if(!s||s.ok+s.bad<1)return 'n';return known(c)?'g':'a'};
+/* öğrenme odağı: ~%50 zayıf/öğreniyor, ~%30 hiç sorulmamış, ~%20 bildiği (tekrar) */
+const pickW=(items,key,last)=>{const c=items.length>1?items.filter(x=>x!==last):items;
+const W=c.filter(x=>seen(key(x))&&!known(key(x))),N=c.filter(x=>!seen(key(x))),G=c.filter(x=>known(key(x)));
+const r=Math.random();let B=r<.5?W:r<.8?N:G;if(!B.length)B=W.length?W:N.length?N:G;if(!B.length)B=c;
+if(B===W){const w=W.map(x=>{const k=key(x);return .5+weakOf(k)*3+((S.stats[k].k||0)===0?.7:0)});let t=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<W.length;i++){t-=w[i];if(t<=0)return W[i]}return W[W.length-1]}
+return rnd(B)};
+const pickT=(u,last)=>{const c=u.length>1?u.filter(x=>x!==last):u;const un=c.filter(x=>!seen(x));if(un.length&&Math.random()<.6)return rnd(un);return pickW(u,x=>x,last)};
+const rng=n=>Array.from({length:n},(_,i)=>i+1);
 const unlockNext=()=>{const n=ORDER.find(c=>!S.unlocked.includes(c));if(n){S.unlocked.push(n);save();return n}return null};
 
 /* ---------- ses kataloğu ---------- */
@@ -828,6 +856,7 @@ const hsh=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.im
 const clipOf=(t,lg)=>lg==='sfx'?`snd/sfx_${t}.mp3`:`snd/${lg}_${hsh(lg+'|'+t)}.mp3`;
 const PH=new Set(phrases().map(([t,lg])=>lg+'|'+t));
 window.__phr=()=>phrases().map(([t,lg])=>[t,lg,clipOf(t,lg)]);
+window.__k=()=>({CONS,SV,ALPHA,NM,CATS,T,NUMS,ANIM,rng,pic,HAND});window.__said=[];
 window.__miss=[];
 
 /* ---------- ses çalar ---------- */
@@ -844,6 +873,7 @@ async function getClip(url){if(BL.has(url))return BL.get(url);const b=await bank
 let RECS=[];
 const talk=on=>document.body.classList.toggle('talk',on);
 function say(parts,done){
+try{window.__said.push(parts.map(p=>p[0]).join(' | '));if(window.__said.length>40)window.__said.shift()}catch(e){}
 const my=++tok;try{ss&&ss.cancel()}catch(e){}try{au.pause()}catch(e){}let i=0;
 const next=()=>{if(my!==tok)return;if(i>=parts.length){talk(false);if(done)done();return}const [t,lg]=parts[i++];
 const fb=()=>{if(my===tok)tts(t,lg,()=>setTimeout(next,100))};
@@ -946,7 +976,7 @@ function levelEnd(id,lv,acc,start,replay,back){
 if(locked)return;
 const st=acc>=.9?3:acc>=.6?2:1;let nl=0;
 if(id){const pr=PG(id);pr.s[lv]=Math.max(pr.s[lv]||0,st);if(lv===pr.u&&lv<50)pr.u++;save()}
-if(id==='bul'){if(lv%3===0)nl=unlockNext();const u=unl();if(u.length<29&&u.filter(c=>status(c)==='g').length>=u.length*.7)nl=unlockNext()||nl}
+if(id==='bul'){const tg=Math.min(29,6+Math.ceil(lv*23/30));let g=0;while(unl().length<tg&&g++<29){const x=unlockNext();if(!x)break;nl=x}const u=unl();if(u.length<29&&u.filter(c=>status(c)==='g').length>=u.length*.7)nl=unlockNext()||nl}
 const mile=!!(id&&lv%10===0&&!S.mile[id+lv]);if(mile){S.mile[id+lv]=1;S.stars+=5;save()}
 const got=S.stars-start,nb=Math.floor(S.stars/5),ns=nb>Math.floor(start/5),ph=photo();
 fx.win();setTimeout(fx.win,450);confetti(mile?110:st===3?70:46);if(mile)setTimeout(()=>confetti(70),900);
@@ -961,14 +991,15 @@ const nx=o.querySelector('#oN');if(nx)nx.onclick=()=>{A();o.remove();GM[id].play
 
 /* ---------- ortak soru motoru ---------- */
 function qgame(o){
-const start=S.stars;let q=0,cur=null,first,busy,ok=0;
+const start=S.stars;let q=0,cur=null,first,busy,ok=0,t0=0;
 const ask=()=>say(cur.ask);
-const draw=()=>{const n=cur.opts.length;h(`${bigShark('intro')}<div class="qtxt" id="qt">${askText(cur.ask)}</div>${bar(1)}<div class="main sea-m">${prow(q-1,o.N,o.lv)}<div class="qwrap pre" id="qw">${cur.show||''}<div class="opts ${n>4?'six':cur.show?'sm':''}">${cur.opts.map((x,i)=>`<button class="opt ${x.c||''}" data-i="${i}" style="--k:${x.k||KC[i%6]};--d:${(i*.09).toFixed(2)}s">${x.f}</button>`).join('')}</div></div></div>`,o.back);document.body.classList.add('insea');on('#rp',ask);app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',e=>pick(b,e)));if(cur.bind)cur.bind()};
-const reveal=()=>{const w=$('#qw'),b=$('#bsh'),t=$('#qt');if(w){w.classList.remove('pre');w.classList.add('go')}if(b){b.classList.remove('intro');b.classList.add('back')}if(t)t.classList.add('off')};
+const draw=()=>{const n=cur.opts.length;h(`${bigShark('intro')}<div class="qtxt" id="qt">${askText(cur.ask)}</div>${bar(1)}<div class="main sea-m">${prow(q-1,o.N,o.lv)}<div class="qwrap pre" id="qw">${cur.show||''}<div class="opts ${n>4?'six':cur.show?'sm':''}">${cur.opts.map((x,i)=>`<button class="opt ${x.c||''}" data-i="${i}" style="--k:${x.k||KC[i%6]};--d:${(i*.09).toFixed(2)}s">${x.f}</button>`).join('')}</div></div></div>`,o.back);document.body.classList.add('insea');on('#rp',ask);app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',e=>pick(b,e)));if(cur.bind)cur.bind();t0=performance.now()};
+const reveal=()=>{t0=performance.now();const w=$('#qw'),b=$('#bsh'),t=$('#qt');if(w){w.classList.remove('pre');w.classList.add('go')}if(b){b.classList.remove('intro');b.classList.add('back')}if(t)t.classList.add('off')};
 const next=()=>{if(q>=o.N)return levelEnd(o.id,o.lv,ok/o.N,start,o.replay,o.back);q++;cur=o.make(q,cur);first=true;busy=false;draw();let rv=false;const R=()=>{if(!rv){rv=true;reveal()}};setTimeout(()=>say(cur.ask,R),700);setTimeout(R,5500)};
 const pick=(b,e)=>{if(busy)return;A();const i=+b.dataset.i;
-if(i===cur.ans){busy=true;if(first){ok++;if(cur.stat)cur.stat(1)}b.classList.remove('hint');b.classList.add('good');fx.win();burst(e.clientX,e.clientY);bumpStar();sharkDo('yay');$('#dt').innerHTML=dots(q,o.N);setTimeout(()=>say(cur.right||praiseP()),250);setTimeout(next,cur.wait||1900)}
-else{if(first&&cur.stat)cur.stat(0);first=false;sharkDo('no',700);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fx.soft();const c=app.querySelector(`.opt[data-i="${cur.ans}"]`);if(c)c.classList.add('hint');say(cur.wrong?cur.wrong(i):[[T.notThis,'tr']])}};
+if(i===cur.ans){busy=true;const ms=performance.now()-t0;if(first){ok++;stat(cur.key,1,ms)}b.classList.remove('hint');b.classList.add('good');fx.win();burst(e.clientX,e.clientY);bumpStar();sharkDo('yay');$('#dt').innerHTML=dots(q,o.N);
+const parts=cur.right||[...praiseP(),...(cur.name||[])],my=q;let adv=false;const go=()=>{if(!adv&&my===q){adv=true;next()}};setTimeout(()=>say(parts,()=>setTimeout(go,500)),250);setTimeout(go,9000)}
+else{if(first)stat(cur.key,0);first=false;sharkDo('no',700);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fx.soft();const c=app.querySelector(`.opt[data-i="${cur.ans}"]`);if(c)c.classList.add('hint');say(cur.wrong?cur.wrong(i):[[T.notThis,'tr']])}};
 next();
 }
 const nOptOf=lv=>Math.min(6,2+Math.floor((lv+2)/8));
@@ -983,12 +1014,12 @@ const nO=t=>t==='hangi'?(blk===1?[2,3,3,3,4][pos]:blk===2?[3,4,4,4,4][pos]:[4,6,
 let last=null;
 const make=()=>{const u=unl();let ty=BTYPES[blk-1];if(blk>1&&Math.random()<.3)ty=BTYPES[ri(0,blk-2)];const n=Math.min(nO(ty),6);
 const pool=u.length>=n?u:ALPHA;
-if(ty==='hangi'||ty==='dinle'){const t=pickT(u,last);last=t;const [arr,ans]=choose(t,pool,n);return {ask:[[T.hangi(NM[t]),'tr']],opts:arr.map(c=>ty==='dinle'?{f:`<span class="L">${Math.random()<.5?up(c):c}</span>`,k:KC[ALPHA.indexOf(c)%6]}:lf(c)),ans,stat:k=>stat(t,k),wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[T.hangi(NM[t]),'tr']]}}
-if(ty==='case'){const t=pickT(u,last);last=t;const [arr,ans]=choose(t,pool,n);return {show:`<div class="shw bigl L" style="color:${KC[ALPHA.indexOf(t)%6]}">${up(t)}</div>`,ask:[[NM[t],'tr'],[T.caseQ,'tr']],opts:arr.map(c=>({f:`<span class="L">${c}</span>`,k:KC[ALPHA.indexOf(c)%6]})),ans,stat:k=>stat(t,k),wrong:i=>[[T.bu(NM[arr[i]]),'tr']]}}
+if(ty==='hangi'||ty==='dinle'){const t=pickT(u,last);last=t;const [arr,ans]=choose(t,pool,n);return {ask:[[T.hangi(NM[t]),'tr']],opts:arr.map(c=>ty==='dinle'?{f:`<span class="L">${Math.random()<.5?up(c):c}</span>`,k:KC[ALPHA.indexOf(c)%6]}:lf(c)),ans,key:t,name:[[T.bu(NM[t]),'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[T.hangi(NM[t]),'tr']]}}
+if(ty==='case'){const t=pickT(u,last);last=t;const [arr,ans]=choose(t,pool,n);return {show:`<div class="shw bigl L" style="color:${KC[ALPHA.indexOf(t)%6]}">${up(t)}</div>`,ask:[[NM[t],'tr'],[T.caseQ,'tr']],opts:arr.map(c=>({f:`<span class="L">${c}</span>`,k:KC[ALPHA.indexOf(c)%6]})),ans,key:t,name:[[T.bu(NM[t]),'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr']]}}
 const lu=u.filter(c=>WL[c].length),lpool=lu.length?lu:ALPHA.filter(c=>WL[c].length);
-if(ty==='basla'){const t=pickT(lpool,last);last=t;const w=rnd(WL[t]);const others=PICO.filter(x=>x[0][0]!==t);const [arr,ans]=choose(w,others,n);return {ask:[[T.basla(NM[t]),'tr']],show:`<div class="tgt" style="--k:${KC[ALPHA.indexOf(t)%6]}">${lt(t)}</div>`,opts:arr.map(pf),ans,stat:k=>stat(t,k),wrong:i=>[[T.bu(arr[i][0]),'tr'],[T.basla(NM[t]),'tr']]}}
-if(ty==='bas'){const t=pickT(lpool,last);last=t;const w=rnd(WL[t]);const [arr,ans]=choose(t,pool,n);return {show:`<div class="shw">${pic(w[2])}</div>`,ask:[[T.basQ,'tr'],[w[0],'tr']],opts:arr.map(lf),ans,stat:k=>stat(t,k),wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[w[0],'tr']]}}
-if(ty==='hece'){const cs=u.filter(c=>CONS.includes(c));const cc=cs.length>=2?cs:CONS;const t=rnd(cc)+rnd(SV);const all=[];cc.forEach(c=>SV.forEach(v=>all.push(c+v)));let near=all.filter(s=>s[0]===t[0]||s[1]===t[1]);if(near.length<n)near=all;const [arr,ans]=choose(t,near,n);return {ask:[[T.hangi(t),'tr']],opts:arr.map((s,i)=>({f:`<span class="L sy">${s}</span>`,k:KC[i%6]})),ans,wrong:i=>[[T.bu(arr[i]),'tr'],[T.hangi(t),'tr']]}}
+if(ty==='basla'){const t=pickT(lpool,last);last=t;const w=rnd(WL[t]);const others=PICO.filter(x=>x[0][0]!==t);const [arr,ans]=choose(w,others,n);return {ask:[[T.basla(NM[t]),'tr']],show:`<div class="tgt" style="--k:${KC[ALPHA.indexOf(t)%6]}">${lt(t)}</div>`,opts:arr.map(pf),ans,key:t,name:[[T.bu(w[0]),'tr']],wrong:i=>[[T.bu(arr[i][0]),'tr'],[T.basla(NM[t]),'tr']]}}
+if(ty==='bas'){const t=pickT(lpool,last);last=t;const w=rnd(WL[t]);const [arr,ans]=choose(t,pool,n);return {show:`<div class="shw">${pic(w[2])}</div>`,ask:[[T.basQ,'tr'],[w[0],'tr']],opts:arr.map(lf),ans,key:t,name:[[NM[t],'tr'],[w[0],'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[w[0],'tr']]}}
+if(ty==='hece'){const cs=u.filter(c=>CONS.includes(c));const cc=cs.length>=2?cs:CONS;const t=rnd(cc)+rnd(SV);const all=[];cc.forEach(c=>SV.forEach(v=>all.push(c+v)));let near=all.filter(s=>s[0]===t[0]||s[1]===t[1]);if(near.length<n)near=all;const [arr,ans]=choose(t,near,n);return {ask:[[T.hangi(t),'tr']],opts:arr.map((s,i)=>({f:`<span class="L sy">${s}</span>`,k:KC[i%6]})),ans,name:[[T.bu(t),'tr']],wrong:i=>[[T.bu(arr[i]),'tr'],[T.hangi(t),'tr']]}}
 if(ty==='birles'){const w=rnd(BW);const [arr,ans]=choose(w,PICO,n);return {show:`<div class="sylb L">${syl(w[0]).map((s,i)=>`<span style="background:${KC[i%6]}">${s}</span>`).join('')}</div>`,ask:[[T.sylw(w[0]),'tr'],[T.which,'tr']],opts:arr.map(pf),ans,wrong:i=>[[T.bu(arr[i][0]),'tr'],[T.sylw(w[0]),'tr']],right:[[w[0],'tr'],...praiseP()]}}
 const w=rnd(RW);const [arr,ans]=choose(w,PICO,n);return {show:`<div class="wbox L">${w[0]}</div>`,ask:[[T.oku,'tr']],opts:arr.map(pf),ans,wrong:i=>[[T.bu(arr[i][0]),'tr']],right:[[w[0],'tr'],...praiseP()]}};
 qgame({id:'bul',lv,N,make,back,replay:()=>bulGame(lv,back)});
@@ -998,25 +1029,25 @@ qgame({id:'golge',lv,N:6+Math.floor(lv/12),back,replay:()=>shadowGame(lv,back),m
 }
 function countGame(lv,back){const mx=Math.min(20,3+Math.floor(lv/3));const n=Math.min(4,2+Math.floor(lv/12))+1;let last=0;
 qgame({id:'say',lv,N:6+Math.floor(lv/12),back,replay:()=>countGame(lv,back),make:()=>{const fr=rnd(FRUIT);
-if(lv>30&&Math.random()<.4){const s=ri(2,Math.min(10,mx)),a=ri(1,s-1),b=s-a;const [arr,ans]=choose(s,Array.from({length:Math.min(10,mx)},(_,i)=>i+1),n);return {show:`<div class="cnt add">${Array.from({length:a},()=>`<span class="ci">${pic(fr)}</span>`).join('')}<b class="pl">+</b>${Array.from({length:b},()=>`<span class="ci">${pic(fr)}</span>`).join('')}</div>`,ask:[[T.sum,'tr']],opts:arr.map(x=>({f:`<span class="L">${x}</span>`,k:KC[x%6]})),ans,right:[[T.count(s),'tr']],wait:2700,wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.sum,'tr']]}}
-let t;do{t=ri(1,mx)}while(t===last&&mx>1);last=t;const [arr,ans]=choose(t,Array.from({length:mx},(_,i)=>i+1),n);let k=0;
-return {show:`<div class="cnt" style="--cw:${t<=3?'min(26vw,120px)':t<=6?'min(21vw,96px)':t<=10?'min(16vw,76px)':'min(13vw,60px)'}">${Array.from({length:t},()=>`<button class="ci" aria-label="Say">${pic(fr)}</button>`).join('')}</div>`,bind:()=>{app.querySelectorAll('.ci').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('on'))return;A();b.classList.add('on');tr(NUMS[k++])}))},ask:[[T.howMany,'tr']],opts:arr.map(x=>({f:`<span class="L">${x}</span>`,k:KC[x%6]})),ans,right:t<=10?[[T.count(t),'tr']]:[[NUMS[t-1],'tr'],...praiseP()],wait:t<=10?2700:1900,wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.howMany,'tr']]}}});
+if(lv>30&&Math.random()<.4){const s=ri(2,Math.min(10,mx)),a=ri(1,s-1),b=s-a;const [arr,ans]=choose(s,Array.from({length:Math.min(10,mx)},(_,i)=>i+1),n);return {show:`<div class="cnt add">${Array.from({length:a},()=>`<span class="ci">${pic(fr)}</span>`).join('')}<b class="pl">+</b>${Array.from({length:b},()=>`<span class="ci">${pic(fr)}</span>`).join('')}</div>`,ask:[[T.sum,'tr']],opts:arr.map(x=>({f:`<span class="L">${x}</span>`,k:KC[x%6]})),ans,right:[...praiseP(),[T.count(s),'tr']],wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.sum,'tr']]}}
+const t=pickW(rng(mx),x=>'n:'+x,last);last=t;const [arr,ans]=choose(t,rng(mx),n);let k=0;
+return {show:`<div class="cnt" style="--cw:${t<=3?'min(26vw,120px)':t<=6?'min(21vw,96px)':t<=10?'min(16vw,76px)':'min(13vw,60px)'}">${Array.from({length:t},()=>`<button class="ci" aria-label="Say">${pic(fr)}</button>`).join('')}</div>`,bind:()=>{app.querySelectorAll('.ci').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('on'))return;A();b.classList.add('on');tr(NUMS[k++])}))},ask:[[T.howMany,'tr']],opts:arr.map(x=>({f:`<span class="L">${x}</span>`,k:KC[x%6]})),ans,key:'n:'+t,right:t<=10?[[T.count(t),'tr']]:[...praiseP(),[NUMS[t-1],'tr']],wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.howMany,'tr']]}}});
 }
 let SFX={};
 function animalGame(lv,back){const n=nOptOf(lv);let last=null;const real=a=>SFX[a[0][2]]?[[a[0][2],'sfx']]:[];
-qgame({id:'ses',lv,N:6+Math.floor(lv/12),back,replay:()=>animalGame(lv,back),make:()=>{const t=rnd(ANIM.filter(x=>x!==last));last=t;const [arr,ans]=choose(t,ANIM,n);
-const ask=lv>25&&real(t).length?[[T.who,'tr'],...real(t)]:[[T.who,'tr'],...real(t),[t[1],'tr']];return {ask,opts:arr.map(a=>pf(a[0])),ans,wrong:i=>[[T.bu(arr[i][0][0]),'tr'],...real(t),[t[1],'tr']],right:[...real(t),[t[0][0],'tr'],...praiseP()],wait:2700}}});
+qgame({id:'ses',lv,N:6+Math.floor(lv/12),back,replay:()=>animalGame(lv,back),make:()=>{const t=pickW(ANIM,a=>'s:'+a[0][2],last);last=t;const [arr,ans]=choose(t,ANIM,n);
+const ask=lv>25&&real(t).length?[[T.who,'tr'],...real(t)]:[[T.who,'tr'],...real(t),[t[1],'tr']];return {ask,opts:arr.map(a=>pf(a[0])),ans,wrong:i=>[[T.bu(arr[i][0][0]),'tr'],...real(t),[t[1],'tr']],key:'s:'+t[0][2],right:[...praiseP(),[t[0][0],'tr'],...real(t)]}}});
 }
 const KORDER=['Çiftlik','Meyveler','Renkler','Araçlar','Oyuncaklar','Evimiz','Doğa','Vücudumuz','Giysiler','Sebzeler','Yiyecekler','Vahşi hayvanlar','Deniz','Böcekler ve kuşlar','Dinozorlar','Şekiller','Duygular','Zıtlar','Sayılar'];
 function wordMix(lv,back){const nc=Math.min(KORDER.length,1+Math.ceil(lv/3));const cats=KORDER.slice(0,nc).map(n=>CATS.find(c=>c.tr===n));wordQuiz(cats,lv,back,'kelime',()=>wordMix(lv,back))}
 function wordQuiz(cats,lv,back,id,replay){const n=nOptOf(lv);let last=null;
-qgame({id,lv,N:id?6+Math.floor(lv/12):8,back,replay:replay||(()=>wordQuiz(cats,lv,back,id,null)),make:()=>{const C=rnd(cats.filter(c=>c.items.length>=2));const t=rnd(C.items.filter(x=>x!==last));last=t;const lg=S.wl==='both'?(Math.random()<.5?'tr':'en'):S.wl;const q=lg==='tr'?[[T.qTR(C,t),'tr']]:[[T.qEN(C,t),'en']];const [arr,ans]=choose(t,C.items,Math.min(n,C.items.length));
-return {ask:q,opts:arr.map(pf),ans,wrong:i=>lg==='tr'?[[T.bu(arr[i][0]),'tr'],...q]:[[arr[i][1],'en'],...q]}}});
+qgame({id,lv,N:id?6+Math.floor(lv/12):8,back,replay:replay||(()=>wordQuiz(cats,lv,back,id,null)),make:()=>{const lg=S.wl==='both'?(Math.random()<.5?'tr':'en'):S.wl;const all=[];cats.filter(c=>c.items.length>=2).forEach(C=>C.items.forEach(w=>all.push([C,w])));const pk=pickW(all.filter(p=>p[1]!==last),p=>'w:'+lg+':'+p[1][2],null)||rnd(all);const [C,t]=pk;last=t;const q=lg==='tr'?[[T.qTR(C,t),'tr']]:[[T.qEN(C,t),'en']];const [arr,ans]=choose(t,C.items,Math.min(n,C.items.length));
+return {ask:q,opts:arr.map(pf),ans,key:'w:'+lg+':'+t[2],name:lg==='tr'?[[T.bu(t[0]),'tr']]:[[t[1],'en']],wrong:i=>lg==='tr'?[[T.bu(arr[i][0]),'tr'],...q]:[[arr[i][1],'en'],...q]}}});
 }
 function fingerGame(lv,back){const mx=Math.min(10,2+Math.floor(lv/4));const n=Math.min(4,2+Math.floor(lv/10));let last=0;
-qgame({id:'parmak',lv,N:6+Math.floor(lv/12),back,replay:()=>fingerGame(lv,back),make:()=>{let t;do{t=ri(1,mx)}while(t===last&&mx>1);last=t;const [arr,ans]=choose(t,Array.from({length:mx},(_,i)=>i+1),n);
-if(lv>30&&Math.random()<.5)return {show:`<div class="shw bigl L">${t}</div>`,ask:[[T.parmak(t),'tr']],opts:arr.map(x=>({f:`<div class="op hf">${HAND(x)}</div>`})),ans,right:[[T.count(t),'tr']],wait:2700,wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.parmak(t),'tr']]};
-return {show:`<div class="hshow ${t>5?'two':''}">${HAND(t)}</div>`,ask:[[T.fingers,'tr']],opts:arr.map(x=>({f:`<span class="L">${x}</span>`,k:KC[x%6]})),ans,right:[[T.count(t),'tr']],wait:2700,wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.fingers,'tr']]}}});
+qgame({id:'parmak',lv,N:6+Math.floor(lv/12),back,replay:()=>fingerGame(lv,back),make:()=>{const t=pickW(rng(mx),x=>'n:'+x,last);last=t;const [arr,ans]=choose(t,rng(mx),n);
+if(lv>30&&Math.random()<.5)return {show:`<div class="shw bigl L">${t}</div>`,ask:[[T.parmak(t),'tr']],opts:arr.map(x=>({f:`<div class="op hf">${HAND(x)}</div>`})),ans,key:'n:'+t,right:[...praiseP(),[T.count(t),'tr']],wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.parmak(t),'tr']]};
+return {show:`<div class="hshow ${t>5?'two':''}">${HAND(t)}</div>`,ask:[[T.fingers,'tr']],opts:arr.map(x=>({f:`<span class="L">${x}</span>`,k:KC[x%6]})),ans,key:'n:'+t,right:[...praiseP(),[T.count(t),'tr']],wrong:i=>[[T.bu(NUMS[arr[i]-1]),'tr'],[T.fingers,'tr']]}}});
 }
 
 /* ---------- balon ---------- */
@@ -1112,20 +1143,57 @@ else{fx.soft();first=false;setTimeout(()=>{b.classList.remove('open')},900);tr(T
 setTimeout(round,400);
 }
 
+
+/* ---------- Alya'nın Karnesi ---------- */
+const IMAP={};CATS.forEach(C=>C.items.forEach(w=>{if(!IMAP[w[2]])IMAP[w[2]]=w}));
+const KG=[['h',"Harfler"],['n','Sayılar'],['r','Renkler'],['k','Kelimeler (Türkçe)'],['e','Kelimeler (İngilizce)'],['s','Hayvan sesleri']];
+const kInfo=k=>{if(k.length===1)return ALPHA.includes(k)?{g:'h',p:`<span class="L kl" style="color:${KC[ALPHA.indexOf(k)%6]}">${up(k)}${k}</span>`,l:NM[k]}:null;
+const i=k.indexOf(':');if(i<0)return null;const a=k.slice(0,i),rest=k.slice(i+1);
+if(a==='n'){const n=+rest;return {g:'n',p:`<span class="L kl" style="color:${KC[n%6]}">${n}</span>`,l:NUMS[n-1]||rest}}
+if(a==='s'){const w=IMAP[rest];return {g:'s',p:pic(rest),l:(w?w[0]:rest)+' sesi'}}
+if(a==='w'){const j=rest.indexOf(':'),lg=rest.slice(0,j),key=rest.slice(j+1);const w=IMAP[key]||famItems().find(x=>x[2]===key);if(!w)return null;const col=key.startsWith('c:');return {g:col?'r':lg==='en'?'e':'k',p:pic(key),l:lg==='en'?w[1]+(col?' (İng.)':''):w[0]}}
+return null};
+const kAgo=t=>{if(!t)return '';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<=0?'bugün':d===1?'dün':d+' gün önce'};
+const kRow=([k,s,f])=>{const n=s.ok+s.bad,acc=Math.round(s.ok*100/n),avg=s.n?(s.t/s.n/1000):0,w=weakOf(k);return `<div class="kr"><span class="kp">${f.p}</span><span class="kn"><b>${f.l}</b><small>${n} kez · ${s.bad?s.bad+' hata':'hatasız'}${s.sl?` · ${s.sl} yavaş`:''} · ${kAgo(s.l)}</small></span><span class="kv ${acc>=80?'ok':acc<60?'bad':''}">%${acc}</span><span class="kv ${avg>SLOW/1000?'bad':''}">${avg?avg.toFixed(1)+' sn':'–'}</span><i class="d ${known(k)?'g':w>=.35?'r':'a'}"></i></div>`};
+function karne(){
+const rows=Object.entries(S.stats).map(([k,s])=>[k,s,kInfo(k)]).filter(r=>r[2]&&r[1].ok+r[1].bad>0);
+const tot=rows.reduce((a,r)=>a+r[1].ok+r[1].bad,0),okT=rows.reduce((a,r)=>a+r[1].ok,0),tt=rows.reduce((a,r)=>a+(r[1].t||0),0),tn=rows.reduce((a,r)=>a+(r[1].n||0),0);
+const sc=r=>{const s=r[1],n=s.ok+s.bad;return s.ok/n-(s.sl||0)/n*.5-(s.n?s.t/s.n:3000)/40000+Math.min(n,8)*.01};
+const best=rows.filter(r=>r[1].ok+r[1].bad>=2&&weakOf(r[0])<.25&&!(r[1].n&&r[1].t/r[1].n>SLOW)).sort((a,b)=>sc(b)-sc(a)).slice(0,10);
+const weak=rows.filter(r=>weakOf(r[0])>0||(r[1].n&&r[1].t/r[1].n>SLOW)).sort((a,b)=>(weakOf(b[0])+(b[1].n&&b[1].t/b[1].n>SLOW?.3:0))-(weakOf(a[0])+(a[1].n&&a[1].t/a[1].n>SLOW?.3:0))||b[1].bad-a[1].bad).slice(0,10);
+const unL=ALPHA.filter(c=>!seen(c));
+const U={h:ALPHA,n:rng(20).map(n=>'n:'+n),r:CATS[2].items.flatMap(w=>['w:tr:'+w[2],'w:en:'+w[2]]),s:ANIM.filter(a=>SFX[a[0][2]]).map(a=>'s:'+a[0][2])};
+const kw=CATS.filter(C=>C.tr!=='Renkler');U.k=kw.flatMap(C=>C.items.map(w=>'w:tr:'+w[2]));U.e=kw.flatMap(C=>C.items.map(w=>'w:en:'+w[2]));
+const sec=([g,nm])=>{const R=rows.filter(r=>r[2].g===g).sort((a,b)=>weakOf(b[0])-weakOf(a[0])||(b[1].n?b[1].t/b[1].n:0)-(a[1].n?a[1].t/a[1].n:0));const all=[...new Set(U[g])],asked=all.filter(k=>seen(k)).length;const n=R.reduce((a,r)=>a+r[1].ok+r[1].bad,0),o=R.reduce((a,r)=>a+r[1].ok,0);
+const un=g==='h'?unL.map(c=>`<span class="L ${S.unlocked.includes(c)?'':'lk'}">${up(c)}${c}</span>`).join(''):g==='n'?all.filter(k=>!seen(k)).map(k=>`<span class="L">${k.slice(2)}</span>`).join(''):'';
+return `<details class="kd" ${g==='h'?'open':''}><summary><b>${nm}</b><span>${asked}/${all.length} soruldu${n?` · %${Math.round(o*100/n)} doğru`:''}</span></summary>${R.length?R.map(kRow).join(''):'<p class="sm">Henüz soru yok.</p>'}${un?`<p class="sm"><b>Hiç sorulmayanlar:</b></p><div class="kun">${un}</div>`:''}</details>`};
+h(`${bar(1)}<div class="main top"><div class="pp"><h2>Alya'nın Karnesi</h2>
+<p class="sm">Her cevap kaydedilir: ilk denemede doğru mu, kaç saniyede bildi. <b>${SLOW/1000} saniyeden</b> uzun düşündükleri "yavaş" sayılır. Uygulama zayıf ve yavaş olanları daha sık sorar; üst üste 3 kez hızlı bildiklerini "öğrendi" sayıp daha seyrek sorar. Kayıtlar sadece bu cihazda tutulur.</p>
+<div class="ksum"><div><b>${tot}</b>cevap</div><div><b>${tot?'%'+Math.round(okT*100/tot):'–'}</b>ilk seferde doğru</div><div><b>${tn?(tt/tn/1000).toFixed(1)+' sn':'–'}</b>ortalama süre</div><div><b>${29-unL.length}/29</b>harf soruldu</div></div>
+<p class="sm"><i class="d g"></i> öğrendi &nbsp; <i class="d a"></i> öğreniyor &nbsp; <i class="d r"></i> zorlanıyor</p>
+<h3>En iyi bildikleri</h3>${best.length?best.map(kRow).join(''):'<p class="sm">Biraz daha oynayınca burada görünecek.</p>'}
+<h3>En zayıfları</h3>${weak.length?weak.map(kRow).join(''):'<p class="sm">Şimdilik zorlandığı bir şey yok.</p>'}
+${weak.length?`<button class="pb" id="kpr">Zayıflarına çalış</button><p class="sm">Bul ve Kelime oyunlarında bunlar zaten daha sık soruluyor. Bu düğme en zayıf harften bir Bul turu başlatır.</p>`:''}
+<h3>Bölüm bölüm</h3>${KG.map(sec).join('')}
+</div></div>`,parent);
+inParent=true;
+on('#kpr',()=>{const wl=weak.filter(r=>r[2].g==='h').map(r=>r[0]);inParent=false;if(wl.length){wl.forEach(c=>{if(!S.unlocked.includes(c))S.unlocked.push(c)});save();bulGame(Math.max(1,PG('bul').u-1),karne)}else wordMix(Math.max(1,PG('kelime').u),karne)});
+}
+
 /* ---------- Bu kaç? (sesli) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const numMatch=(txt,n)=>{const t=' '+txt.toLocaleLowerCase('tr-TR').replace(/[.,!?]/g,' ')+' ';if(new RegExp('(^|\\D)'+n+'(\\D|$)').test(t))return true;return t.includes(' '+NUMS[n-1]+' ')};
 function voiceGame(lv,back){
-const mx=Math.min(20,2+Math.ceil(lv/3)),N=5,start=S.stars;let q=0,ok=0,t=0,tries=0,busy=false,rec=null;
+const mx=Math.min(20,2+Math.ceil(lv/3)),N=5,start=S.stars;let q=0,ok=0,t=0,tries=0,busy=false,rec=null,rcd=false;
 const draw=()=>{const fr=rnd(FRUIT);h(`${bigShark()}${bar(1)}<div class="main sea-m">${prow(q-1,N,lv)}${lv%2?`<div class="shw bigl L" style="color:${KC[t%6]}">${t}</div>`:`<div class="cnt">${Array.from({length:t},()=>`<span class="ci">${pic(fr)}</span>`).join('')}</div>`}<button class="mic" id="mic" aria-label="Konuş">${I.mic}</button><div class="opts sm" id="fb" style="display:none"></div><button class="pchk" id="pc" aria-label="Doğru say">${I.check}</button></div>`,back);document.body.classList.add('insea');
 on('#rp',()=>tr(T.sayit));on('#mic',listen);on('#pc',()=>win(true));if(!SR)fallback();cleanup=()=>{try{rec&&rec.abort()}catch(e){}}};
-const win=par=>{if(busy)return;busy=true;try{rec&&rec.abort()}catch(e){}if(tries===0||par)ok++;sharkDo('yay');fx.win();const [x,y]=center();burst(x,y);bumpStar();$('#dt').innerHTML=dots(q,N);say(t<=10?[[T.count(t),'tr']]:[[NUMS[t-1],'tr'],...praiseP()]);setTimeout(next,2700)};
+const win=par=>{if(busy)return;busy=true;try{rec&&rec.abort()}catch(e){}if(tries===0||par)ok++;if(!rcd){rcd=true;stat('n:'+t,1)}sharkDo('yay');fx.win();const [x,y]=center();burst(x,y);bumpStar();$('#dt').innerHTML=dots(q,N);say(t<=10?[[T.count(t),'tr']]:[[NUMS[t-1],'tr'],...praiseP()]);setTimeout(next,2700)};
 const fallback=()=>{const fb=$('#fb');if(!fb||fb.style.display!=='none')return;const [arr,ans]=choose(t,Array.from({length:mx},(_,i)=>i+1),3);fb.style.display='';fb.innerHTML=arr.map((x,i)=>`<button class="opt" data-i="${i}" style="--k:${KC[x%6]}"><span class="L">${x}</span></button>`).join('');fb.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{A();if(+b.dataset.i===ans){b.classList.add('good');win(false)}else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fx.soft();tr(T.bu(NUMS[arr[+b.dataset.i]-1]))}}));const m=$('#mic');if(m&&!SR)m.style.display='none'};
 function listen(){if(busy)return;if(!SR)return fallback();try{rec&&rec.abort()}catch(e){}rec=new SR();rec.lang='tr-TR';rec.interimResults=false;rec.maxAlternatives=5;const m=$('#mic');m.classList.add('on');let got=false;
 const to=setTimeout(()=>{if(!got){got=true;try{rec.abort()}catch(e){}m.classList.remove('on');miss()}},6000);rec.onresult=e=>{got=true;clearTimeout(to);const alts=[...e.results[0]].map(a=>a.transcript);if(alts.some(a=>numMatch(a,t)))win(false);else miss()};
 rec.onerror=()=>{clearTimeout(to);m.classList.remove('on');if(!got){got=true;miss()}};rec.onend=()=>{m.classList.remove('on')};try{rec.start()}catch(e){fallback()}}
-const miss=()=>{if(busy)return;tries++;if(tries>=2){fallback();say([[T.bu(NUMS[t-1]),'tr']])}else say([[T.again2,'tr']])};
-const next=()=>{if(q>=N)return levelEnd('bukac',lv,ok/N,start,()=>voiceGame(lv,back),back);q++;let v;do{v=ri(1,mx)}while(v===t&&mx>1);t=v;tries=0;busy=false;draw();setTimeout(()=>tr(T.sayit),350)};
+const miss=()=>{if(busy)return;if(!rcd){rcd=true;stat('n:'+t,0)}tries++;if(tries>=2){fallback();say([[T.bu(NUMS[t-1]),'tr']])}else say([[T.again2,'tr']])};
+const next=()=>{if(q>=N)return levelEnd('bukac',lv,ok/N,start,()=>voiceGame(lv,back),back);q++;t=pickW(rng(mx),x=>'n:'+x,t);tries=0;rcd=false;busy=false;draw();setTimeout(()=>tr(T.sayit),350)};
 next();
 }
 
@@ -1268,6 +1336,7 @@ const mn=app.querySelector('.main'),sc=app.querySelector('.pp')&&mn?mn.scrollTop
 const nextL=ORDER.find(c=>!S.unlocked.includes(c)),ph=photo();
 h(`${bar(1)}<div class="main top"><div class="pp">
 <h2>Ebeveyn ayarları</h2><p class="msg" id="msg">${msg||''}</p>
+<button class="pb kbtn" id="krn">${I.star}<span>Alya'nın Karnesi</span><small>En iyi bildikleri, en zayıfları, sorulmayanlar</small></button>
 <h3>Alya'nın fotoğrafı</h3><p class="sm">Açılışta, kutlamalarda, ekranların üstünde ve albümde görünür. Fotoğraflar sadece bu telefonda saklanır, internete yüklenmez.</p>
 <div class="phrow">${ph?`<img class="pimg" src="${ph}" alt="">`:'<div class="pimg"></div>'}<label class="pb">Fotoğraf seç<input type="file" accept="image/*" id="pf" hidden></label>${ph?'<button class="pb" id="pdel">Kaldır</button>':''}<button class="pb" id="spl">Açılışı izle</button></div>
 <h3>Aile fotoğrafları</h3><p class="sm">Eklediğiniz kişiler Kelimeler › Ailem bölümünde ve "… nerede?" oyununda çıkar.</p>
@@ -1275,7 +1344,7 @@ h(`${bar(1)}<div class="main top"><div class="pp">
 <h3>Sizin sesiniz</h3><p class="sm">"Aferin Alya!" gibi kısa övgüler kaydedin (3 saniye). Uygulama ara ara bunları çalar. En fazla 6 kayıt.</p>
 <div class="seg"><button id="rc">${recBusy?'Kaydediliyor…':'● Kaydet'}</button>${RECS.map((u,i)=>`<button data-rp="${i}">▶ ${i+1}</button><button data-rd="${i}">✕</button>`).join('')}</div>
 <h3>Tema</h3>${seg('theme',[['pink','Pembe'],['blue','Mavi']],S.theme)}
-<h3>Harfler</h3><p class="sm">Açık harfler (kırmızı) kartlarda ve oyunlarda çıkar. "Bul" oyununda her 3 seviyede bir yeni harf kendiliğinden açılır. Alttaki sayı: ilk denemede doğru / toplam.<br><i class="d g"></i> biliyor &nbsp; <i class="d a"></i> öğreniyor &nbsp; <i class="d n"></i> yeni</p>
+<h3>Harfler</h3><p class="sm">Açık harfler (kırmızı) kartlarda ve oyunlarda çıkar. "Bul" oyununda seviye ilerledikçe yeni harfler kendiliğinden açılır; 30. seviyede 29 harfin hepsi açık olur. Alttaki sayı: ilk denemede doğru / toplam.<br><i class="d g"></i> biliyor &nbsp; <i class="d a"></i> öğreniyor &nbsp; <i class="d n"></i> yeni</p>
 <div class="chips">${ALPHA.map(c=>{const s=S.stats[c]||{ok:0,bad:0};return `<button class="chip L ${S.unlocked.includes(c)?'on':''}" data-c="${c}">${up(c)}${c}<i class="d ${status(c)}"></i><small>${s.ok}/${s.ok+s.bad}</small></button>`}).join('')}</div>
 ${nextL?`<button class="pb" id="nl">Sıradaki harfi aç: <b class="L">${up(nextL)} ${nextL}</b></button>`:''}
 <h3>Seviyeler</h3><p class="sm">Her oyunda 50 seviye var. Açık olan en yüksek seviye:</p>
@@ -1289,7 +1358,7 @@ ${Object.keys(GM).map(id=>`<div class="lvrow"><span>${GM[id].name}</span><span c
 </div></div>`,home);
 inParent=true;curScreen=null;app.querySelector('.main').scrollTop=sc;
 app.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;rsArm=false;if(S.unlocked.includes(c)){if(S.unlocked.length<=2)return parent('Oyunlar için en az 2 harf açık kalmalı.');S.unlocked=S.unlocked.filter(x=>x!==c)}else S.unlocked.push(c);save();parent()}));
-on('#nl',()=>{unlockNext();rsArm=false;parent()});
+on('#nl',()=>{unlockNext();rsArm=false;parent()});on('#krn',()=>karne());
 app.querySelectorAll('[data-lm],[data-lp]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.lm||b.dataset.lp,p=PG(id);p.u=Math.max(1,Math.min(50,p.u+(b.dataset.lm?-1:1)));save();parent()}));
 app.querySelectorAll('.seg button[data-s]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.s,v=b.dataset.v;rsArm=false;S[k]=(k==='mins'||k==='rate')?Number(v):v;save();if(k==='theme')applyTheme();parent()}));
 on('#tT',()=>tr(T.testTR));on('#tE',()=>say([[T.testEN,'en']]));on('#spl',()=>splash());
