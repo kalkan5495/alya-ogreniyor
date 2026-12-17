@@ -464,6 +464,10 @@ button,.pb,.opt,.tile,.cat,.kp,.qb{touch-action:manipulation;-webkit-tap-highlig
 .pzl{font-size:min(14vw,64px);line-height:1}
 .tdl{margin-top:10px;text-align:center}.tdl b{font:800 18px 'Baloo 2';color:#8e4fdc}.tdr{display:flex;gap:8px;justify-content:center;margin-top:6px}.tdi{width:64px;height:64px;background:#f6f2ff;border-radius:16px;display:flex;align-items:center;justify-content:center}.tdi svg{width:80%;height:80%}.tdi .kl{font-size:30px}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.splash.go .play{animation:none;transform:scale(0);transition:transform .3s}.splash.go .pmw.sp{display:none}
+.opem{position:absolute;width:min(36vw,170px);bottom:14vh;left:-40vw;animation:opem 1.3s cubic-bezier(.3,1.3,.5,1) forwards;filter:drop-shadow(0 8px 8px #0003);z-index:3}
+@keyframes opem{to{left:calc(50% - min(18vw,85px));transform:rotate(-6deg)}}
+@keyframes lbounce{0%{transform:translateY(-60px) scale(.4);opacity:0}60%{transform:translateY(8px) scale(1.15);opacity:1}100%{transform:none;opacity:1}}
 </style>
 <div id="app"></div>
 <script>
@@ -917,7 +921,7 @@ const au=new Audio();au.preload='auto';const BL=new Map();let tok=0;
 const SIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';let unlocked=false;
 const unlock=()=>{A();if(unlocked)return;try{au.src=SIL;const p=au.play();if(p&&p.then)p.then(()=>{unlocked=true},()=>{});else unlocked=true}catch(e){}};
 ['touchstart','touchend','pointerdown','click'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
-const BANKV='14';
+const BANKV='15';
 const bankP=Promise.all([fetch('snd/bank.json?v='+BANKV).then(r=>r.json()),fetch('snd/bank.mp3?v='+BANKV).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]).then(([ix,buf])=>({ix,buf})).catch(()=>null);
 async function getClip(url){if(BL.has(url))return BL.get(url);const b=await bankP;const k=url.slice(4);if(!b||!b.ix[k])throw 0;const [o,n]=b.ix[k];const u=URL.createObjectURL(new Blob([b.buf.slice(o,o+n)],{type:'audio/mpeg'}));BL.set(url,u);return u}
 let RECS=[];
@@ -985,7 +989,7 @@ function splash(){
 const ph=photo();const o=document.createElement('div');o.className='splash';
 o.innerHTML=`<div class="ph"><div class="orb">${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<span style="left:${f1(50+50*Math.cos(a))}%;top:${f1(50+50*Math.sin(a))}%;animation-delay:${(i*.17).toFixed(2)}s">${I.star}</span>`}).join('')}</div><div class="fr">${ph?`<img src="${ph}" alt="">`:pic('yildiz')}</div></div><div class="ttl"><b>${[...NAME()].map((c,i)=>`<span style="animation-delay:${(.7+i*.13).toFixed(2)}s">${c}</span>`).join('')}</b><small>Öğreniyor</small></div><button class="play" id="go" aria-label="Başla">${I.play}</button>${shark('sp')}`;
 document.body.appendChild(o);
-o.querySelector('#go').onclick=()=>{A();fx.win();confetti();say([[T.hello,'tr']]);o.classList.add('bye');setTimeout(()=>{o.remove();if(over()&&!locked)timeUp();else dayLetter()},1750)};
+o.querySelector('#go').onclick=()=>{A();openingShow(o)};
 }
 
 /* ---------- ana ekran ---------- */
@@ -1536,7 +1540,7 @@ new MutationObserver(ms=>{if(NAME()==='Alya')return;ms.forEach(m=>m.addedNodes.f
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 /* ---- yeni konuşma içerikleri (katalog için fonksiyon: yükleme sırasından bağımsız) ---- */
 function TELP(){return {anne:'Annenin telefon numarası kaç?',baba:'Babanın telefon numarası kaç?',together:'Hadi birlikte söyleyelim!',you:'Şimdi sen bas!',good:'Aferin! Numarayı biliyorsun!',press:'Bu rakama bas!',title:'Telefon numarası'}}
-function XP(){return {day:'Bugünün harfi!',bigHi:'Harfe dokun!',yousay:'Şimdi sen söyle!',listen:'Dinle bakalım!',
+function XP(){return {open1:'Merhaba Alya! Hadi öğrenmeye başlayalım!',day:'Bugünün harfi!',bigHi:'Harfe dokun!',yousay:'Şimdi sen söyle!',listen:'Dinle bakalım!',
 catch1:'Beni yakalayamazsın!',catch2:'Yakaladın beni!',catch3:'Hadi yakala!',catch4:'Çok hızlıyım!',giggle:'Hihihi!',trick:'Şaşırtmaca! Ben buradayım!',
 pz1:'Parçaları yerine koy!',pz2:'Bak, kim çıktı!',pz3:'Yapbozu tamamladın!',
 hg1:'Gözünü ayırma, takip et!',hg2:'Şimdi karıştırıyorum!',hg3:'Buldun! Bu ne?',
@@ -1546,7 +1550,7 @@ today:'Bugün öğrendiklerimiz!',bye:'Yarın görüşürüz!',
 benzer:'Benzer harfler',bigL:'Büyük harfler',talk:'Pembiş ile konuş',rep:'Pembiş tekrar ediyor',catchN:'Beni yakala',puz:'Yapboz',egg:'Yumurtadan ne çıkacak?'}}
 function TALKD(){return [
 [['merhaba','selam','hello','merhabaa','mrb'],'Merhaba Alya! Nasılsın?'],
-[['iyiyim','iyi','güzel'],'Ben de çok iyiyim! Seni görünce çok mutlu oldum.'],
+[['iyiyim','iyi'],'Ben de çok iyiyim! Seni görünce çok mutlu oldum.'],
 [['kötü','üzgün','ağla','acıdı'],'Gel sarılalım. Sarıldım sana Alya!'],
 [['adın','kimsin','ismin'],'Benim adım Pembiş. Ben pembe bir köpekbalığıyım!'],
 [['seviyorum','sevdim','öpücük'],'Ben de seni çok seviyorum Alya!'],
@@ -1554,7 +1558,7 @@ function TALKD(){return [
 [['oyun','oyna','oynayalım'],'Hadi oynayalım! Beni yakalayabilir misin?'],
 [['güle güle','bay bay','hoşça kal','bye'],'Güle güle Alya! Yine gel, seni bekliyorum.'],
 [['aferin','harika','süper'],'Teşekkür ederim! Sen de harikasın!'],
-[['aç','yemek','acıktım'],'Ben balık severim. Sen ne yemeyi seversin?'],
+[['acıktım','açım','karnım aç'],'Hadi bir şeyler yiyelim! Sen ne yemeyi seversin?'],
 [['uyku','uyu','uykum'],'Esniyorum. Hııh! Uyku vakti mi geldi?'],
 [['anne','annem'],'Annen seni çok seviyor!'],
 [['baba','babam'],'Baban seni çok seviyor!'],
@@ -1572,7 +1576,32 @@ function TALKD(){return [
 [['yağmur'],'Yağmur yağınca deniz çok eğlenceli oluyor!'],
 [['soğuk','üşüdüm'],'Hadi sıkı giyinelim!'],
 [['sıcak'],'Gel denize girelim, serinleriz!'],
-[['nasılsın'],'Ben çok iyiyim, teşekkür ederim! Sen nasılsın?']]}
+[['nasılsın'],'Ben çok iyiyim, teşekkür ederim! Sen nasılsın?'],
+[['kaç yaşındasın','yaşındasın','yaşın kaç','kaç yaşında'],'Ben üç yaşındayım! Sen kaç yaşındasın?','yas'],
+[['ne yapıyorsun','napıyorsun','ne yapıyon'],'Seninle konuşuyorum! Çok eğleniyorum.'],
+[['sevdiğin renk','hangi renk'],'En sevdiğim renk pembe! Senin en sevdiğin renk ne?','renk'],
+[['ne yersin','ne yiyorsun','sevdiğin yemek','yemek'],'Ben deniz yosunu ve küçük karidesler yerim. Ham ham!'],
+[['arkadaş'],'Biz en iyi arkadaşız!'],
+[['şaka','fıkra','güldür'],'Balıklar neden hiç üşümez? Çünkü pulları var! Hihihi!'],
+[['bilmece'],'Bilmece! Miyav der. Bu kim?','kedi'],
+[['sayalım','saymak','say bakalım'],'Hadi sayalım! Bir, iki, üç, dört, beş!'],
+[['alfabe','harf'],'A, be, ce! Harfleri birlikte öğreniyoruz!'],
+[['nerelisin','nereden geldin'],'Ben kocaman mavi denizden geldim.'],
+[['annen','baban','ailen'],'Benim annem de pembe bir köpekbalığı!'],
+[['kardeş'],'Benim de küçük bir kardeşim var, adı Minik!'],
+[['yüzelim','yüz','yüzmek'],'Hadi yüzelim! Vıııın!'],
+[['zıpla'],'Hop hop hop! Ben de zıplıyorum!'],
+[['güzel','tatlı','sevimli'],'Teşekkür ederim! Sen de çok tatlısın!'],
+[['diş'],'Benim dişlerim minik minik! Sen dişlerini fırçaladın mı?'],
+[['köpekbalığı'],'Evet, ben bir köpekbalığıyım ama hiç korkutucu değilim!'],
+[['korkuyorum','korktum','kork'],'Korkma, ben yanındayım!'],
+[['masal','hikaye'],'Hadi masal dinleyelim!'],
+[['günaydın'],'Günaydın Alya! Bugün ne öğrenelim?'],
+[['iyi geceler','iyi uykular'],'İyi geceler Alya! Tatlı rüyalar.'],
+[['dondurma'],'Ben de dondurmayı çok severim! Pembe olanı!'],
+[['çiçek'],'Çiçekler çok güzel kokuyor!'],
+[['adım','benim adım'],'Ne güzel bir isim! Tanıştığıma çok sevindim.'],
+[['kimi seviyorsun','beni seviyor musun'],'Seni çok seviyorum Alya!']]}
 function TALKQ(){return [
 ['En sevdiğin renk ne?','renk'],['En sevdiğin hayvan hangisi?','hayvan'],['Kaç yaşındasın?','yas'],['Bugün ne yaptın?','genel'],['En sevdiğin yemek ne?','genel'],
 ['Bilmece! Uzun boyunlu, benekli. Bu kim?','zürafa'],['Bilmece! Hav hav der. Bu kim?','köpek'],['Bilmece! Miyav der. Bu kim?','kedi'],['Bilmece! Hortumu var, kocaman. Bu kim?','fil'],['Bilmece! Mööö der, süt verir. Bu kim?','inek']]}
@@ -1742,12 +1771,14 @@ const img=k=>{const i=$('#pimg');if(i)i.src=MAS()[k]};
 const reply=(parts,txt,cb)=>{busy=true;bub(txt);img('yay');say(parts,()=>{img('n');busy=false;cb&&cb()})};
 const maybeAsk=()=>{if(days<3||Math.random()>.45)return;const pool=Q.filter((q,i)=>i<5||days>=7);const qq=rnd(pool);wait=qq;setTimeout(()=>{if(!busy){bub(qq[0]);img('ask');say([[qq[0],'tr']])}},700)};
 const handle=txt=>{const t=trL(txt);S.talk.n++;save();
-if(wait){const w=wait;wait=null;if(w[1]==='renk'){const c=CATS[2].items.find(x=>t.includes(x[0]));if(c)return reply([[cap(c[0]),'tr'],[AN.renk,'tr']],cap(c[0])+' '+AN.renk)}
-else if(w[1]==='hayvan'){const a=Object.keys(WMAP).find(x=>x.length>1&&t.includes(x));if(a)return reply([[cap(a),'tr'],[AN.hayvan,'tr']],cap(a)+'! '+AN.hayvan)}
-else if(w[1]==='yas'){const n=NUMS.findIndex(x=>t.split(/\s+/).includes(x));const d=t.match(/\d+/);const v=d?+d[0]:n+1;if(v>0&&v<=10)return reply([[cap(NUMS[v-1]),'tr'],[AN.yas,'tr']],cap(NUMS[v-1])+' '+AN.yas)}
+if(wait){const w=wait;wait=null;if(w[1]==='renk'){const c=CATS[2].items.find(x=>t.includes(x[0]));if(c)return reply([[c[0],'tr'],[AN.renk,'tr']],cap(c[0])+' '+AN.renk)}
+else if(w[1]==='hayvan'){const a=Object.keys(WMAP).find(x=>x.length>1&&t.includes(x));if(a)return reply([[a,'tr'],[AN.hayvan,'tr']],cap(a)+'! '+AN.hayvan)}
+else if(w[1]==='yas'){const n=NUMS.findIndex(x=>t.split(/\s+/).includes(x));const d=t.match(/\d+/);const v=d?+d[0]:n+1;if(v>0&&v<=10)return reply([[NUMS[v-1],'tr'],[AN.yas,'tr']],cap(NUMS[v-1])+' '+AN.yas)}
 else if(w[1]==='genel')return reply([[AN.genel,'tr']],AN.genel);
 else{if(t.includes(w[1]))return reply([[AN.bildin,'tr']],AN.bildin);return reply([[AN.cevap,'tr'],[w[1],'tr']],AN.cevap+' '+w[1])}}
-const hit=D.slice(0,nRep).find(r=>r[0].some(k=>t.includes(k)));if(hit){reply([[hit[1],'tr']],hit[1],()=>{if(hit[0][0]==='şarkı')return songScreen(SONGS[0],()=>talkScreen(back));maybeAsk()});return}
+const ws=t.replace(/[.,!?'’]/g,' ').split(/\s+/).filter(Boolean),pad=' '+ws.join(' ')+' ';const mt=k=>k.includes(' ')?pad.includes(' '+k+' ')||pad.includes(' '+k):ws.some(w=>w===k||(k.length>=4&&w.startsWith(k)));
+const cand=D.filter((r,i)=>i<nRep||r[2]!==undefined||i>=30).map(r=>[r,Math.max(0,...r[0].filter(mt).map(k=>k.length))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const hit=cand.length?cand[0][0]:null;
+if(hit){reply([[hit[1],'tr']],hit[1],()=>{if(hit[0][0]==='şarkı')return songScreen(SONGS[0],()=>talkScreen(back));if(hit[0][0]==='masal')return storyDoor();if(hit[2]){wait=['',hit[2]];return}maybeAsk()});return}
 reply([[rnd([X.talk3,X.talk4]),'tr']],'…')};
 app.querySelectorAll('.qb').forEach(b=>b.addEventListener('click',()=>{A();if(busy)return;handle(QB[+b.dataset.i][0])}));
 on('#mc',()=>{if(busy)return;if(!SR){bub('Bu cihazda ses tanıma yok, düğmelere basabilirsin.');return}try{rec&&rec.abort()}catch(e){}rec=new SR();rec.lang='tr-TR';rec.interimResults=false;rec.maxAlternatives=3;const mc=$('#mc');mc.classList.add('rec');let got=false;
@@ -1779,6 +1810,15 @@ function todayKeys(){const t0=new Date().setHours(0,0,0,0);return Object.entries
 const kSay=k=>k.length===1?[[T.LW(k),'tr']]:k.startsWith('n:')?[[cap(NUMS[+k.slice(2)-1]||''),'tr']]:k.startsWith('w:en:')?[[kInfo(k).l.replace(' (İng.)',''),'en']]:k.startsWith('w:')?[[kInfo(k).l,'tr']]:[];
 {const _t=timeUp;timeUp=function(){_t();const ks=todayKeys();if(!ks.length)return;const p=document.querySelector('.ov .panel');if(!p)return;const d=document.createElement('div');d.className='tdl';d.innerHTML=`<b>Bugün öğrendiklerimiz</b><div class="tdr">${ks.map(k=>`<span class="tdi">${kInfo(k).p}</span>`).join('')}</div>`;p.appendChild(d);setTimeout(()=>say([[XP().today,'tr'],...ks.flatMap(kSay),[XP().bye,'tr']]),2600)}}
 {const _k2=karne;karne=function(){_k2();const ks=todayKeys();const w0=Date.now()-7*864e5;const wk=Object.values(S.stats).filter(s=>s.l>=w0);const kn=Object.entries(S.stats).filter(([k,s])=>s.l>=w0&&known(k)).length;const sum=app.querySelector('.ksum');if(!sum)return;const d=document.createElement('div');d.innerHTML=`<h3>Bu hafta</h3><p class="sm">${wk.reduce((a,s)=>a+s.ok+s.bad,0)} cevap · ${kn} şeyi öğrendi (üst üste 3 kez hızlı bildi)${ks.length?' · Bugün: '+ks.map(k=>esc(kInfo(k).l)).join(', '):''}</p>`;sum.after(d)}}
+/* ---- yeni açılış gösterisi ---- */
+function openingShow(o){const X=XP();if(o.dataset.go)return;o.dataset.go=1;o.classList.add('go');
+const notes=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5];const jg=[[523.3,0],[659.3,.14],[784,.28],[1046.5,.42]];jg.forEach(([f,t])=>tone(f,t,.35,'triangle',.09));
+const pm=document.createElement('img');pm.className='opem';pm.src=MAS().n;o.appendChild(pm);
+const sp=[...o.querySelectorAll('.ttl b span')];sp.forEach(x=>{x.style.animation='none';x.style.opacity='0'});
+setTimeout(()=>{sp.forEach((x,i)=>setTimeout(()=>{x.style.opacity='';x.style.animation='lbounce .55s both';tone(notes[i%notes.length],0,.3,'sine',.12)},i*170))},650);
+const tSay=650+sp.length*170+250;
+setTimeout(()=>{confetti(36);say([[X.open1,'tr']],()=>{setTimeout(()=>{o.classList.add('bye');setTimeout(()=>{o.remove();if(over()&&!locked)timeUp();else dayLetter()},1700)},300)})},tSay);
+setTimeout(()=>{if(document.body.contains(o)&&!o.classList.contains('bye')){o.classList.add('bye');setTimeout(()=>{if(document.body.contains(o)){o.remove();if(!(over()&&!locked))dayLetter()}},1700)}},tSay+7000)}
 loadRecs();loadNameRec();applyName();
 
 home();
