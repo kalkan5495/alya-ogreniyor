@@ -822,6 +822,7 @@ const CPICS=['ev','araba','balik','kedi','cicek','gemi','roket','semsiye','dondu
 const FRUIT=['elma','cilek','muz','portakal','uzum','limon','nar','havuc','yildiz','top','armut','kiraz','seftali','domates','kurabiye','ordek','civciv','balik','kelebek','ugurbocegi','cicek','araba','yumurta','yavrudino','denizyildizi'];
 const PAL=['#ff4d5e','#ff8c1a','#ffd23f','#3fb950','#1a95dd','#8e4fdc','#ff8fc8','#8b5a3c','#ffffff','#2d2a4a'];
 const PR=['Aferin!','Harika!','Süpersin!','Bravo!','Çok güzel!','Aferin Alya!','Bravo Alya!','Harikasın Alya!'];
+const GENL={'a':"Arının a'sı",'b':"Balığın be'si",'c':"Civcivin ce'si",'ç':"Çileğin çe'si",'d':"Dondurmanın de'si",'e':"Elmanın e'si",'f':"Filin fe'si",'g':"Güneşin ge'si",'ğ':"Dağın yumuşak ge'si",'h':"Havucun he'si",'ı':"Irmağın ı'sı",'i':"İneğin i'si",'j':"Jölenin je'si",'k':"Kedinin ke'si",'l':"Limonun le'si",'m':"Muzun me'si",'n':"Narın ne'si",'o':"Otobüsün o'su",'ö':"Ördeğin ö'sü",'p':"Pastanın pe'si",'r':"Roketin re'si",'s':"Simidin se'si",'ş':"Şemsiyenin şe'si",'t':"Topun te'si",'u':"Uçağın u'su",'ü':"Üzümün ü'sü",'v':"Vazonun ve'si",'y':"Yıldızın ye'si",'z':"Zebranın ze'si"};
 const T={
 bu:nm=>`Bu ${nm}.`,hangi:nm=>`Hangisi ${nm}?`,bal:nm=>`${nm} balonlarını patlat!`,ciz:nm=>`Hadi ${nm} çizelim!`,basla:nm=>`${nm} ile başlayan resmi bul!`,
 qTR:(C,w)=>C.cn?`Hangisi ${w[0]}?`:`${cap(w[0])} nerede?`,qEN:(C,w)=>C.cn?`Which one is ${w[1]}?`:w[3]?`Where are the ${w[1]}?`:`Where is the ${w[1]}?`,
@@ -832,7 +833,7 @@ who:'Kim böyle der?',shadow:'Bunun gölgesini bul!',notThis:'Bu değil. Bir dah
 caseQ:'Bunun küçüğü hangisi?',basQ:'Bu hangi harfle başlıyor?',which:'Bu hangisi?',oku:'Bu kelime ne? Resmini bul!',fingers:'Kaç parmak var?',
 look:'Bak! Burada!',hand2:'Hangi elimde?',cup:'Hangisinin altında?',here:'İşte burada!',sayit:'Bu kaç? Söyle bakalım!',again2:'Bir daha söyle!',zero:'sıfır',
 yay:'Yaşasın! Alya kazandın!',famEmpty:'Ebeveyn ekranından aile fotoğrafı ekleyebilirsin.',
-LQ:c=>`${cap(NM[c])}! ${cap(NM[c])}, ${L[ALPHA.indexOf(c)][2][0]}.`,LW:c=>`${cap(NM[c])}, ${L[ALPHA.indexOf(c)][2][0]}!`,hq:'Hangisi?',
+LQ:c=>`${GENL[c]} hangisi?`,LS:c=>`${GENL[c]}!`,LW:c=>`${cap(NM[c])}, ${L[ALPHA.indexOf(c)][2][0]}!`,hq:'Hangisi?',
 testTR:'Merhaba Alya! Bu a. Arı.',testEN:'Hello Alya! This is a cat.'};
 
 /* ---------- şarkılar ve masallar ---------- */
@@ -901,7 +902,7 @@ CONS.forEach(c=>SV.forEach(v=>{a(T.hangi(c+v));a(T.bu(c+v))}));
 BW.forEach(w=>a(T.sylw(w[0])));
 SONGS.forEach(s=>{a(s.name);a(s.intro);a(s.outro)});SONGS[5].items().forEach(x=>a(x.s[0][0]));a('Roaaar!');
 STORIES.forEach(s=>{a(s.name);s.pages.forEach(p=>a(p[0]))});a(STEND);
-ALPHA.forEach(c=>{a(T.LQ(c));a(T.LW(c))});EXTRA_PHR().forEach(([t,lg])=>a(t,lg||'tr'));
+ALPHA.forEach(c=>{a(T.LQ(c));a(T.LW(c));a(T.LS(c))});EXTRA_PHR().forEach(([t,lg])=>a(t,lg||'tr'));
 [...M.values()].forEach(([t,lg])=>{if(t.includes('Alya'))nmFrag(t).forEach(x=>{if(x)a(x,lg)})});
 return [...M.values()];
 }
@@ -921,7 +922,7 @@ const au=new Audio();au.preload='auto';const BL=new Map();let tok=0;
 const SIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABCAARUVFRUVFRUVFRUVdXV1dXV1dXV1dXXR0dHR0dHR0dHR0i4uLi4uLi4uLi4uioqKioqKioqKiorq6urq6urq6urq60dHR0dHR0dHR0dHo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD8AAAAAAAAAQgDeb0IwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';let unlocked=false;
 const unlock=()=>{A();if(unlocked)return;try{au.src=SIL;const p=au.play();if(p&&p.then)p.then(()=>{unlocked=true},()=>{});else unlocked=true}catch(e){}};
 ['touchstart','touchend','pointerdown','click'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
-const BANKV='15';
+const BANKV='16';
 const bankP=Promise.all([fetch('snd/bank.json?v='+BANKV).then(r=>r.json()),fetch('snd/bank.mp3?v='+BANKV).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]).then(([ix,buf])=>({ix,buf})).catch(()=>null);
 async function getClip(url){if(BL.has(url))return BL.get(url);const b=await bankP;const k=url.slice(4);if(!b||!b.ix[k])throw 0;const [o,n]=b.ix[k];const u=URL.createObjectURL(new Blob([b.buf.slice(o,o+n)],{type:'audio/mpeg'}));BL.set(url,u);return u}
 let RECS=[];
@@ -1070,7 +1071,7 @@ const nO=t=>t==='hangi'?(blk===1?[2,3,3,3,4][pos]:blk===2?[3,4,4,4,4][pos]:[4,6,
 let last=null;
 const make=()=>{const u=unl();let ty=BTYPES[blk-1];if(blk>1&&Math.random()<.3)ty=BTYPES[ri(0,blk-2)];const n=Math.min(nO(ty),6);
 const pool=u.length>=n?u:ALPHA;
-if(ty==='hangi'||ty==='dinle'){const t=pickT(u,last);last=t;const [arr,ans]=choose(t,pool,n);return {ask:[[T.hq,'tr'],[T.LQ(t),'tr']],optKeys:arr,opts:arr.map(c=>ty==='dinle'?{f:`<span class="L">${Math.random()<.5?up(c):c}</span>`,k:KC[ALPHA.indexOf(c)%6]}:lf(c)),ans,key:t,name:[[T.LW(t),'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[T.hq,'tr'],[T.LQ(t),'tr']]}}
+if(ty==='hangi'||ty==='dinle'){const t=pickT(u,last);last=t;const [arr,ans]=choose(t,pool,n);const lw=WMAP[L[ALPHA.indexOf(t)][2][0]];return {ask:[[T.LQ(t),'tr']],show:lw?`<div class="shw lw">${pic(lw[2])}</div>`:'',optKeys:arr,opts:arr.map(c=>ty==='dinle'?{f:`<span class="L">${Math.random()<.5?up(c):c}</span>`,k:KC[ALPHA.indexOf(c)%6]}:lf(c)),ans,key:t,name:[[T.LS(t),'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[T.LQ(t),'tr']]}}
 if(ty==='case'){const t=pickT(u,last);last=t;const [arr,ans]=choose(t,pool,n);return {show:`<div class="shw bigl L" style="color:${KC[ALPHA.indexOf(t)%6]}">${up(t)}</div>`,ask:[[NM[t],'tr'],[T.caseQ,'tr']],optKeys:arr,opts:arr.map(c=>({f:`<span class="L">${c}</span>`,k:KC[ALPHA.indexOf(c)%6]})),ans,key:t,name:[[T.LW(t),'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr']]}}
 const lu=u.filter(c=>WL[c].length),lpool=lu.length?lu:ALPHA.filter(c=>WL[c].length);
 if(ty==='basla'){const t=pickT(lpool,last);last=t;const w=rnd(WL[t]);const others=PICO.filter(x=>x[0][0]!==t);const [arr,ans]=choose(w,others,n);return {ask:[[T.basla(NM[t]),'tr']],show:`<div class="tgt" style="--k:${KC[ALPHA.indexOf(t)%6]}">${lt(t)}</div>`,opts:arr.map(pf),ans,key:t,name:[[T.bu(w[0]),'tr']],wrong:i=>[[T.bu(arr[i][0]),'tr'],[T.basla(NM[t]),'tr']]}}
@@ -1684,7 +1685,7 @@ const make=()=>{const w=PAIRS.map(p=>1+cf(p[0],p[1])*2+(weakOf(p[0])+weakOf(p[1]
 const pr=PAIRS[pi];let t=weakOf(pr[0])>weakOf(pr[1])?pr[0]:pr[1];if(Math.random()<.5)t=rnd(pr);if(t===last)t=pr[0]===t?pr[1]:pr[0];last=t;
 let pool=[...pr];if(lv>15){const o=PAIRS.filter(p=>p!==pr&&(p.includes(pr[0])||p.includes(pr[1]))).flat();pool=[...new Set([...pool,...(o.length?o:rnd(PAIRS.filter(p=>p!==pr)))])].slice(0,lv>30?4:3)}
 const arr=shuffle(pool),ans=arr.indexOf(t);
-return {ask:[[T.hq,'tr'],[T.LQ(t),'tr']],optKeys:arr,opts:arr.map(c=>({f:`<span class="L">${c}</span>`,k:KC[ALPHA.indexOf(c)%6]})),ans,key:t,name:[[T.LW(t),'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[T.hq,'tr'],[T.LQ(t),'tr']]}};
+const lw=WMAP[L[ALPHA.indexOf(t)][2][0]];return {ask:[[T.LQ(t),'tr']],show:lw?`<div class="shw lw">${pic(lw[2])}</div>`:'',optKeys:arr,opts:arr.map(c=>({f:`<span class="L">${c}</span>`,k:KC[ALPHA.indexOf(c)%6]})),ans,key:t,name:[[T.LS(t),'tr']],wrong:i=>[[T.bu(NM[arr[i]]),'tr'],[T.LQ(t),'tr']]}};
 qgame({id:'benzer',lv,N,make,back,replay:()=>benzerGame(lv,back)})}
 /* ---- telefon numarası ---- */
 const DIGW=d=>d==='0'?T.zero:NUMS[+d-1];
